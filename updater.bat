@@ -1,6 +1,6 @@
-```bat
 @echo off
-title updater
+setlocal EnableExtensions
+title Modusk - Git Updater
 cd /d "%~dp0"
 
 echo =====================================
@@ -8,7 +8,39 @@ echo          MODUSK GIT UPDATER
 echo =====================================
 echo.
 
-:: Check Git repository
+:: Detect Git in PATH
+where git.exe >nul 2>&1
+
+if not errorlevel 1 (
+    set "GIT=git"
+) else (
+    echo Git was not found in PATH.
+    echo.
+
+    :: Check for previously saved custom path
+    if exist "git_path.txt" (
+        set /p GIT=<git_path.txt
+        if exist "%GIT%" goto git_found
+    )
+
+    echo Enter the full path to git.exe:
+    set /p "GIT=> "
+
+    if not exist "%GIT%" (
+        echo.
+        echo ERROR: git.exe was not found at that location.
+        pause
+        exit /b 1
+    )
+
+    echo %GIT%>git_path.txt
+)
+
+:git_found
+echo Using Git: %GIT%
+echo.
+
+:: Check repository
 if not exist ".git" (
     echo ERROR: This folder is not a Git repository.
     pause
@@ -16,19 +48,20 @@ if not exist ".git" (
 )
 
 :: Check for changes
-git status --short
+"%GIT%" status --short
+
 if errorlevel 1 (
     echo ERROR: Git status failed.
     pause
     exit /b 1
 )
 
-git diff --quiet
-set "TRACKED_CHANGES=%errorlevel%"
+:: Detect changes
+set "CHANGES="
 
-for /f %%i in ('git ls-files --others --exclude-standard') do set "UNTRACKED=1"
+for /f "delims=" %%i in ('"%GIT%" status --porcelain') do set "CHANGES=1"
 
-if "%TRACKED_CHANGES%"=="0" if not defined UNTRACKED (
+if not defined CHANGES (
     echo.
     echo No changes detected.
     pause
@@ -47,13 +80,18 @@ if not defined MESSAGE (
 
 echo.
 echo Staging changes...
-git add -A
-
-echo Creating commit...
-git commit -m "%MESSAGE%"
+"%GIT%" add -A
 
 if errorlevel 1 (
-    echo.
+    echo ERROR: Failed to stage changes.
+    pause
+    exit /b 1
+)
+
+echo Creating commit...
+"%GIT%" commit -m "%MESSAGE%"
+
+if errorlevel 1 (
     echo ERROR: Commit failed.
     pause
     exit /b 1
@@ -61,11 +99,10 @@ if errorlevel 1 (
 
 echo.
 echo Pushing to GitHub...
-git push
+"%GIT%" push
 
 if errorlevel 1 (
-    echo.
-    echo ERROR: Push failed. Your commit is still saved locally.
+    echo ERROR: Push failed. Your commit is saved locally.
     pause
     exit /b 1
 )
@@ -75,4 +112,3 @@ echo =====================================
 echo       UPDATE SUCCESSFUL!
 echo =====================================
 pause
-```

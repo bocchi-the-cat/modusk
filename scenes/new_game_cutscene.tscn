@@ -3,10 +3,24 @@
 [ext_resource type="VideoStream" uid="uid://d2j2wuaesrleq" path="res://assets/cutscenes/slot_machine.ogv" id="1_2rwkt"]
 [ext_resource type="Script" uid="uid://dv2dopx4hhkp5" path="res://scenes/new_game_cutscene.gd" id="1_77t35"]
 [ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="2_1qmn3"]
+[ext_resource type="Texture2D" uid="uid://dvn216ypcy6of" path="res://assets/cutscenes/dreamy_background.png" id="2_jq3aa"]
 [ext_resource type="PackedScene" uid="uid://d181sa6djur1f" path="res://scenes/ui_scene.tscn" id="4_1qmn3"]
 
 [node name="new_game_cutscene" type="Node2D" unique_id=1670878349]
 script = ExtResource("1_77t35")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=317597975]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -2.0
+offset_right = 1196.5714
+offset_bottom = 645.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jq3aa")
+expand_mode = 1
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1561692675]
 anchors_preset = 15

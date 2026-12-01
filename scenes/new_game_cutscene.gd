@@ -10,7 +10,9 @@ func _ready() -> void:
 	$VideoStreamPlayer.stop()
 	Globals.textbox = "UGHHHHHHHHHHHHHHHH"
 	await Globals.wait(3)
-	Globals.textbox = "one last chance, I've lost all my money and the debt money DUE TO THIS STUPID GAMBLING ADDICTION"
+	Globals.textbox = "one last chance."
+	await Globals.wait(3)
+	Globals.textbox = "I've lost all my money and the debt money DUE TO THIS STUPID GAMBLING ADDICTION"
 	await Globals.wait(5)
 	$aether_dialogue_box.hide()
 	$VideoStreamPlayer.show()
