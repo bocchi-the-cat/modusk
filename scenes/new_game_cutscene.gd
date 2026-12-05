@@ -8,16 +8,17 @@ func _ready() -> void:
 	$CanvasLayer/ui_scene/money.show()
 	$VideoStreamPlayer.hide()
 	$VideoStreamPlayer.stop()
-	Globals.textbox = "UGHHHHHHHHHHHHHHHH"
+	Globals.money = 5
+	Globals.textbox = "one more."
 	await Globals.wait_for_continue()
-	Globals.textbox = "one last chance."
+	Globals.textbox = "just one more spin."
 	await Globals.wait_for_continue()
-	Globals.textbox = "I've lost all my money and the debt money DUE TO THIS STUPID GAMBLING ADDICTION"
+	Globals.textbox = "PLEASE PLEASE PLEASE PLEASE PLEASE PLEASEPLEASE PLEASE PLEASE PLEASE PLEASE PLEASE IM BEGING YOU"
 	await Globals.wait_for_continue()
-	$aether_dialogue_box.hide()
+	$CanvasLayer/aether_dialogue_box.hide()
 	$VideoStreamPlayer.show()
 	$VideoStreamPlayer.play()
-	Globals.money = -100
+	Globals.money = 0
 	await Globals.wait(14)
 	$VideoStreamPlayer.stop()
 	$VideoStreamPlayer.hide()
@@ -25,8 +26,10 @@ func _ready() -> void:
 	
 	#done first part and video
 	
-	Globals.textbox = "IM SO SCREWED"
+	Globals.textbox = ""
 	await Globals.wait_for_continue()
-	Globals.textbox = "Last thing I can do is run away and hope i can get the money back"
+	Globals.textbox = "i..."
+	await Globals.wait_for_continue()
+	Globals.textbox = "I don't have any more money..."
 	
 	

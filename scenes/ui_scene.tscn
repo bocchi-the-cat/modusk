@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://bkiej5awfdswu" path="res://assets/hotbar/UnderTexture.png" id="1_uymlc"]
 [ext_resource type="Texture2D" uid="uid://bff8v7wmecse0" path="res://assets/hotbar/decoration.png" id="2_8ysb5"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vk0nk"]
+bg_color = Color(0, 0, 0, 0.3882353)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b2wvb"]
 
 [node name="ui_scene" type="Control" unique_id=1520158015]
@@ -49,16 +52,20 @@ texture = ExtResource("2_8ysb5")
 
 [node name="money" type="Label" parent="." unique_id=815611221]
 layout_mode = 1
-anchors_preset = 1
+anchors_preset = 3
 anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
-offset_left = -132.0
-offset_bottom = 56.0
+anchor_bottom = 1.0
+offset_left = -121.0
+offset_top = -56.0
 grow_horizontal = 0
-theme_override_colors/font_color = Color(0.24313726, 0.6117647, 0.20784314, 1)
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.18169996, 0.46, 0.1564, 1)
 theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 63
+theme_override_styles/normal = SubResource("StyleBoxFlat_vk0nk")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_b2wvb")
-text = "5"
+text = "676"
 horizontal_alignment = 2
 script = ExtResource("1_jy7lt")

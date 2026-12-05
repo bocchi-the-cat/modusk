@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8tb4awt08tu8"]
 
-[ext_resource type="Texture2D" uid="uid://dvg2pxomls3xn" path="res://assets/textbox/nagito_textbox.png" id="1_gnn2i"]
+[ext_resource type="Texture2D" uid="uid://cgy4x0pn1jyuq" path="res://assets/textbox/aether_chill_textbox.png" id="1_gnn2i"]
 [ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="2_gnn2i"]
 [ext_resource type="Script" uid="uid://bk78p5y6chxxp" path="res://scenes/text.gd" id="3_gnn2i"]
 
@@ -14,38 +14,27 @@ grow_vertical = 2
 
 [node name="textbox texture" type="TextureRect" parent="." unique_id=364354691]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -576.0
-offset_top = -216.0
-offset_right = 576.0
-grow_horizontal = 2
+offset_top = -260.0
+offset_right = 1037.0
 grow_vertical = 0
 texture = ExtResource("1_gnn2i")
-
-[node name="Aether" type="Label" parent="textbox texture" unique_id=627285551]
-layout_mode = 0
-offset_left = -1.0
-offset_top = -1.0
-offset_right = 158.0
-offset_bottom = 30.0
-theme_override_fonts/font = ExtResource("2_gnn2i")
-theme_override_font_sizes/font_size = 35
-text = "Aether"
-horizontal_alignment = 1
+stretch_mode = 4
 
 [node name="text" type="Label" parent="textbox texture" unique_id=56098703]
 layout_mode = 0
-offset_left = 159.0
-offset_top = 1.0
-offset_right = 1150.0
-offset_bottom = 213.0
-theme_override_colors/font_color = Color(0.7919991, 0.79199916, 0.7919991, 1)
+offset_left = 225.0
+offset_top = 17.0
+offset_right = 1016.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0.83033526, 0.83033514, 0.83033514, 1)
 theme_override_fonts/font = ExtResource("2_gnn2i")
 theme_override_font_sizes/font_size = 33
-text = "sfgjfghg"
+text = "TUNG TUNG TUNG SAHUR
+
+youtub.be/watch?v=QDia3e12czc
+youtu.be/watch?v=uvzl9NlT9zU"
 autowrap_mode = 2
 script = ExtResource("3_gnn2i")
