@@ -129,12 +129,21 @@ sprite_frames = SubResource("SpriteFrames_7y3yr")
 autoplay = "default"
 frame_progress = 0.82760906
 
-[node name="new_game_button" type="Button" parent="." unique_id=1593434184]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 310.0
-offset_right = 346.0
-offset_bottom = 377.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1446784239]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -61.0
+offset_right = 314.0
+offset_bottom = 61.0
+grow_vertical = 2
+
+[node name="new_game_button" type="Button" parent="VBoxContainer" unique_id=1593434184]
+clip_contents = true
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 0.4, 0.4, 1)
 theme_override_colors/font_hover_color = Color(1, 0.4, 0.4, 1)
 theme_override_fonts/font = ExtResource("2_0ykhv")
 theme_override_font_sizes/font_size = 67
@@ -142,12 +151,10 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_7y3yr")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_2wh52")
 text = "New Game"
 
-[node name="credits_button" type="Button" parent="." unique_id=1337002143]
-layout_mode = 0
-offset_left = 27.0
-offset_top = 385.0
-offset_right = 349.0
-offset_bottom = 452.0
+[node name="credits_button" type="Button" parent="VBoxContainer" unique_id=1337002143]
+clip_contents = true
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 0.4, 0.4, 1)
 theme_override_colors/font_hover_color = Color(1, 0.4, 0.4, 1)
 theme_override_fonts/font = ExtResource("2_0ykhv")
 theme_override_font_sizes/font_size = 67
@@ -156,5 +163,5 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_62jji")
 text = "Credits"
 alignment = 0
 
-[connection signal="pressed" from="new_game_button" to="." method="_on_new_game_button_pressed"]
-[connection signal="pressed" from="credits_button" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/new_game_button" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/credits_button" to="." method="_on_credits_button_pressed"]

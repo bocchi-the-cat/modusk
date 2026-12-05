@@ -1,7 +1,6 @@
 @echo off
-setlocal
+setlocal EnableExtensions
 title Modusk - Git Updater
-
 cd /d "%~dp0"
 
 echo =====================================
@@ -9,117 +8,79 @@ echo          MODUSK GIT UPDATER
 echo =====================================
 echo.
 
-set "GIT_EXE="
+:: Detect Git in PATH
+where git.exe >nul 2>&1
 
-:: Search Desktop first
-echo Searching Desktop for local Git installation...
-if exist "%USERPROFILE%\Desktop" (
-    for /d %%D in ("%USERPROFILE%\Desktop\*") do (
-        if not defined GIT_EXE (
-            echo %%~nxD | findstr /i "git" >nul
-            if not errorlevel 1 (
-                if exist "%%~fD\bin\git.exe" (
-                    set "GIT_EXE=%%~fD\bin\git.exe"
-                )
-            )
-        )
-    )
-)
-
-:: Search Downloads if not found
-if not defined GIT_EXE (
-    echo Searching Downloads for local Git installation...
-    if exist "%USERPROFILE%\Downloads" (
-        for /d %%D in ("%USERPROFILE%\Downloads\*") do (
-            if not defined GIT_EXE (
-                echo %%~nxD | findstr /i "git" >nul
-                if not errorlevel 1 (
-                    if exist "%%~fD\bin\git.exe" (
-                        set "GIT_EXE=%%~fD\bin\git.exe"
-                    )
-                )
-            )
-        )
-    )
-)
-
-:: Fallback to PATH
-if defined GIT_EXE (
-    echo.
-    echo Local Git found:
-    echo %GIT_EXE%
+if not errorlevel 1 (
+    set "GIT=git"
 ) else (
+    echo Git was not found in PATH.
     echo.
-    echo No local Git installation found.
-    echo Checking system PATH...
 
-    where git >nul 2>&1
-    if errorlevel 1 (
-        echo ERROR: Git could not be found.
-        echo Install portable Git or add Git to PATH.
+    :: Check for previously saved custom path
+    if exist "git_path.txt" (
+        set /p GIT=<git_path.txt
+        if exist "%GIT%" goto git_found
+    )
+
+    echo Enter the full path to git.exe:
+    set /p "GIT=> "
+
+    if not exist "%GIT%" (
+        echo.
+        echo ERROR: git.exe was not found at that location.
         pause
         exit /b 1
     )
 
-    set "GIT_EXE=git"
-    echo Using Git from PATH.
+    echo %GIT%>git_path.txt
 )
 
-:: Verify Git
+:git_found
+echo Using Git: %GIT%
 echo.
-"%GIT_EXE%" --version
-if errorlevel 1 (
-    echo ERROR: Git executable failed.
-    pause
-    exit /b 1
-)
 
 :: Check repository
 if not exist ".git" (
-    echo.
     echo ERROR: This folder is not a Git repository.
     pause
     exit /b 1
 )
 
 :: Check for changes
-echo.
-echo Checking for changes...
-
-set "HAS_CHANGES="
-
-for /f "delims=" %%A in ('"%GIT_EXE%" status --porcelain') do (
-    set "HAS_CHANGES=1"
-)
+"%GIT%" status --short
 
 if errorlevel 1 (
-    echo ERROR: Could not check Git status.
+    echo ERROR: Git status failed.
     pause
     exit /b 1
 )
 
-if not defined HAS_CHANGES (
+:: Detect changes
+set "CHANGES="
+
+for /f "delims=" %%i in ('"%GIT%" status --porcelain') do set "CHANGES=1"
+
+if not defined CHANGES (
+    echo.
     echo No changes detected.
     pause
     exit /b 0
 )
 
-"%GIT_EXE%" status --short
-
-:: Ask for commit message
 echo.
 set /p "MESSAGE=Enter commit message: "
 
 if not defined MESSAGE (
+    echo.
     echo ERROR: Commit message cannot be empty.
     pause
     exit /b 1
 )
 
-:: Stage changes
 echo.
 echo Staging changes...
-"%GIT_EXE%" add -A
+"%GIT%" add -A
 
 if errorlevel 1 (
     echo ERROR: Failed to stage changes.
@@ -127,10 +88,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-:: Commit
-echo.
 echo Creating commit...
-"%GIT_EXE%" commit -m "%MESSAGE%"
+"%GIT%" commit -m "%MESSAGE%"
 
 if errorlevel 1 (
     echo ERROR: Commit failed.
@@ -138,15 +97,12 @@ if errorlevel 1 (
     exit /b 1
 )
 
-:: Push
 echo.
 echo Pushing to GitHub...
-"%GIT_EXE%" push
+"%GIT%" push
 
 if errorlevel 1 (
-    echo.
-    echo ERROR: Push failed.
-    echo Your commit is still saved locally.
+    echo ERROR: Push failed. Your commit is saved locally.
     pause
     exit /b 1
 )

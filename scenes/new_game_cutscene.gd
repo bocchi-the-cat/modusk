@@ -9,11 +9,11 @@ func _ready() -> void:
 	$VideoStreamPlayer.hide()
 	$VideoStreamPlayer.stop()
 	Globals.textbox = "UGHHHHHHHHHHHHHHHH"
-	await Globals.wait(3)
+	await Globals.wait_for_continue()
 	Globals.textbox = "one last chance."
-	await Globals.wait(3)
+	await Globals.wait_for_continue()
 	Globals.textbox = "I've lost all my money and the debt money DUE TO THIS STUPID GAMBLING ADDICTION"
-	await Globals.wait(5)
+	await Globals.wait_for_continue()
 	$aether_dialogue_box.hide()
 	$VideoStreamPlayer.show()
 	$VideoStreamPlayer.play()
@@ -26,6 +26,7 @@ func _ready() -> void:
 	#done first part and video
 	
 	Globals.textbox = "IM SO SCREWED"
-	await Globals.wait(3)
+	await Globals.wait_for_continue()
 	Globals.textbox = "Last thing I can do is run away and hope i can get the money back"
+	
 	
