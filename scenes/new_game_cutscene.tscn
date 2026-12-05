@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cv8wq0jnvbwl0"]
 
-[ext_resource type="Script" uid="uid://dv2dopx4hhkp5" path="res://scenes/new_game_cutscene.gd" id="1_77t35"]
+[ext_resource type="Script" uid="uid://dv2dopx4hhkp5" path="res://scripts/new_game_cutscene.gd" id="1_77t35"]
 [ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="2_1qmn3"]
 [ext_resource type="Texture2D" uid="uid://bceiuwqua8hi5" path="res://assets/cutscenes/slot_machine.png" id="2_jq3aa"]
 [ext_resource type="PackedScene" uid="uid://b42a3qal24qy1" path="res://scenes/some_time_later_scene.tscn" id="2_wfecq"]

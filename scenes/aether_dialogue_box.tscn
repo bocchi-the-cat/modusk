@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cgy4x0pn1jyuq" path="res://assets/textbox/aether_chill_textbox.png" id="1_gnn2i"]
 [ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="2_gnn2i"]
-[ext_resource type="Script" uid="uid://bk78p5y6chxxp" path="res://scenes/text.gd" id="3_gnn2i"]
+[ext_resource type="Script" uid="uid://bk78p5y6chxxp" path="res://scripts/text.gd" id="3_gnn2i"]
 
 [node name="aether_dialogue_box" type="Control" unique_id=73667152]
 layout_mode = 3

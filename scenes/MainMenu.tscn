@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://do254ih0vfu6o"]
 
-[ext_resource type="Script" uid="uid://3ghrilxvgm7w" path="res://scenes/main_menu.gd" id="1_2wh52"]
+[ext_resource type="Script" uid="uid://3ghrilxvgm7w" path="res://scripts/main_menu.gd" id="1_2wh52"]
 [ext_resource type="Texture2D" uid="uid://xjjugokhyo4o" path="res://assets/characters/aether/aether_spritesheet.png" id="1_yqorp"]
 [ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="2_0ykhv"]
 
