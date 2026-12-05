@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvn216ypcy6of"
-path="res://.godot/imported/dreamy_background.png-933a1b0c8d71c11d1084f05acbf1e00d.ctex"
+uid="uid://duy5f6eyhqo7l"
+path="res://.godot/imported/4.png-9fae6436fc45d88302ba7b1b34a745e1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cutscenes/dreamy_background.png"
-dest_files=["res://.godot/imported/dreamy_background.png-933a1b0c8d71c11d1084f05acbf1e00d.ctex"]
+source_file="res://assets/cutscenes/4.png"
+dest_files=["res://.godot/imported/4.png-9fae6436fc45d88302ba7b1b34a745e1.ctex"]
 
 [params]
 

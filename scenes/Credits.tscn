@@ -28,10 +28,15 @@ offset_right = 279.0
 offset_bottom = 23.0
 theme_override_fonts/font = ExtResource("2_gw1d4")
 theme_override_font_sizes/font_size = 30
-text = "Wooden Hotbar Texture: Keruto.itch.io
-Character:             Terraria
+text = "GENERAL:
+
+Wooden Hotbar Texture: Keruto.itch.io
+Character:             Terraria #TODO
 Font:                  Riciery Leal 
-"
+
+
+SFX:
+\"slot machine reels sound\" on Pixabay.com"
 vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1087813514]

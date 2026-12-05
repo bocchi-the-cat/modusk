@@ -12,7 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="textbox texture" type="TextureRect" parent="." unique_id=364354691]
+[node name="textbox_texture" type="TextureRect" parent="." unique_id=364354691]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -23,7 +23,7 @@ grow_vertical = 0
 texture = ExtResource("1_gnn2i")
 stretch_mode = 4
 
-[node name="text" type="Label" parent="textbox texture" unique_id=56098703]
+[node name="text" type="Label" parent="textbox_texture" unique_id=56098703]
 layout_mode = 0
 offset_left = 225.0
 offset_top = 17.0

@@ -1,15 +1,20 @@
 [gd_scene format=3 uid="uid://cv8wq0jnvbwl0"]
 
-[ext_resource type="VideoStream" uid="uid://d2j2wuaesrleq" path="res://assets/cutscenes/slot_machine.ogv" id="1_2rwkt"]
 [ext_resource type="Script" uid="uid://dv2dopx4hhkp5" path="res://scenes/new_game_cutscene.gd" id="1_77t35"]
 [ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="2_1qmn3"]
 [ext_resource type="Texture2D" uid="uid://bceiuwqua8hi5" path="res://assets/cutscenes/slot_machine.png" id="2_jq3aa"]
+[ext_resource type="PackedScene" uid="uid://b42a3qal24qy1" path="res://scenes/some_time_later_scene.tscn" id="2_wfecq"]
 [ext_resource type="PackedScene" uid="uid://d181sa6djur1f" path="res://scenes/ui_scene.tscn" id="4_1qmn3"]
+[ext_resource type="Texture2D" uid="uid://o7hr0v68nxav" path="res://assets/cutscenes/3.png" id="4_uiow1"]
+[ext_resource type="Texture2D" uid="uid://bue8ic7htk0sp" path="res://assets/cutscenes/1.png" id="5_v7a8x"]
+[ext_resource type="Texture2D" uid="uid://duy5f6eyhqo7l" path="res://assets/cutscenes/4.png" id="6_prkhv"]
 
 [node name="new_game_cutscene" type="Node2D" unique_id=1670878349]
 script = ExtResource("1_77t35")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=2049740546]
+[node name="some_time_later_scene" parent="." unique_id=1070122426 instance=ExtResource("2_wfecq")]
+
+[node name="slot_machine" type="TextureRect" parent="." unique_id=2049740546]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,18 +26,29 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_jq3aa")
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1561692675]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 116.0
-offset_top = -3.0
-offset_right = 344.0
-offset_bottom = 159.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(3.985, 3.985)
-stream = ExtResource("1_2rwkt")
+[node name="3" type="TextureRect" parent="slot_machine" unique_id=965122356]
+layout_mode = 0
+offset_left = 313.0
+offset_top = 331.0
+offset_right = 461.0
+offset_bottom = 491.0
+texture = ExtResource("4_uiow1")
+
+[node name="1" type="TextureRect" parent="slot_machine" unique_id=534010721]
+layout_mode = 0
+offset_left = 518.0
+offset_top = 331.0
+offset_right = 666.0
+offset_bottom = 491.0
+texture = ExtResource("5_v7a8x")
+
+[node name="4" type="TextureRect" parent="slot_machine" unique_id=302105528]
+layout_mode = 0
+offset_left = 711.0
+offset_top = 331.0
+offset_right = 859.0
+offset_bottom = 491.0
+texture = ExtResource("6_prkhv")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1678305814]
 

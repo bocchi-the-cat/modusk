@@ -66,6 +66,6 @@ theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 63
 theme_override_styles/normal = SubResource("StyleBoxFlat_vk0nk")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_b2wvb")
-text = "676"
+text = "420"
 horizontal_alignment = 2
 script = ExtResource("1_jy7lt")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b42a3qal24qy1"]
+
+[ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="1_7jj2f"]
+
+[node name="some_time_later_scene" type="Node2D" unique_id=1070122426]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=239432676]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1681713677]
+offset_left = -2.0
+offset_top = 1.0
+offset_right = 1155.0
+offset_bottom = 650.0
+color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1025757127]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -182.5
+offset_top = -11.5
+offset_right = 182.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_7jj2f")
+theme_override_font_sizes/font_size = 50
+text = "SOME TIME LATER"
+horizontal_alignment = 1
