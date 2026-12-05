@@ -1,10 +1,23 @@
 extends Node
 
 
-var money: int = NAN
+var money: int = 0
 var textbox: String = ""
 
-func wait(seconds: float) -> void:
+func wait(time: Variant) -> void:
+	var seconds: float
+
+	if time is String: #check for ms or s
+		if time.ends_with("ms"):
+			seconds = float(time.trim_suffix("ms")) / 1000.0
+		elif time.ends_with("s"):
+			seconds = float(time.trim_suffix("s"))
+		else:
+			push_error("Invalid time format. Use ms or s.")
+			return
+	else:
+		seconds = float(time)
+
 	await get_tree().create_timer(seconds).timeout
 
 

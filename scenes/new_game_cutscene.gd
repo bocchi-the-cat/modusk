@@ -4,12 +4,13 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$some_time_later_scene/CanvasLayer/press_to_continue.hide() #hide individually to trigger a bit later
 	$some_time_later_scene/CanvasLayer.hide()
 	$CanvasLayer/ui_scene/hotbar_under.hide()
 	$CanvasLayer/ui_scene/money.show()
-	$"slot_machine/3".hide()
-	$"slot_machine/1".hide()
-	$"slot_machine/4".hide()
+	$"slot_machine/3".hide() #haha PI numbers im so funny
+	$"slot_machine/1".hide() #420 is too old
+	$"slot_machine/4".hide() #67 and 69 is a 2 digit
 	Globals.money = 5
 	Globals.textbox = "one more."
 	await Globals.wait_for_continue()
@@ -19,15 +20,16 @@ func _ready() -> void:
 	await Globals.wait_for_continue()
 	$CanvasLayer/aether_dialogue_box.hide()
 	Globals.money = 0
+	await roll(3)
+	await Globals.wait_for_continue()
+	await roll(1)
+	await Globals.wait_for_continue()
+	await roll(4)
 	await Globals.wait_for_continue()
 	
 	
-	
-	
-	
 	#TODO: ANIMATION + SOUND
-	$VideoStreamPlayer.stop()
-	$VideoStreamPlayer.hide()
+
 	$CanvasLayer/aether_dialogue_box.show()
 	
 	#done first part
@@ -52,10 +54,47 @@ func _ready() -> void:
 	Globals.textbox = "Plus its kinda hidden I don't think anyone would notice nor be bothered."
 	await Globals.wait_for_continue()
 	$CanvasLayer/ui_scene.hide()
-	$some_time_later_scene/CanvasLayer.show()
 	$CanvasLayer/aether_dialogue_box/textbox_texture.hide()
-	await Globals.wait(5)
-	# TODO SWITCH TO ARRIVING AT ORPHANAGE
-	$CanvasLayer/aether_dialogue_box/textbox_texture.show()
+	$slot_machine.hide()
+	Globals.textbox = ("")
+	
+	$some_time_later_scene/CanvasLayer.show()
+	await Globals.wait("1s")
+	$some_time_later_scene/CanvasLayer/press_to_continue.show()
+	await Globals.wait_for_continue()
+	
+	$CanvasLayer/aether_dialogue_box/textbox_texture.hide()
 	$CanvasLayer/ui_scene.show()
 	$some_time_later_scene/CanvasLayer.hide()
+	
+	
+	
+	# TODO make the game finnaly lol
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func roll(variable):
+	$slot_machine/start_audio.play()
+	await Globals.wait("400ms") #lenght of start.mp3 is 337ms
+	$slot_machine/start_audio/roll_audio.play() #loops
+	await Globals.wait("400ms") #leght of roll.mp3 is 402ms
+	await Globals.wait_for_continue() #this is so it lets it roll at least one time 
+	$slot_machine/start_audio/roll_audio.stop()
+	await Globals.wait("200ms")
+	$slot_machine/start_audio/roll_audio/end_audio.play()
+	await Globals.wait("200ms") #lenght of end.mp3 is 337ms LEET
+	$slot_machine.get_node(str(variable)).show()
+	

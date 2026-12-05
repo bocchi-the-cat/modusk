@@ -25,7 +25,19 @@ offset_right = 182.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
 theme_override_fonts/font = ExtResource("1_7jj2f")
 theme_override_font_sizes/font_size = 50
 text = "SOME TIME LATER"
+horizontal_alignment = 1
+
+[node name="press_to_continue" type="Label" parent="CanvasLayer" unique_id=1034229431]
+offset_left = 219.0
+offset_top = 350.0
+offset_right = 918.0
+offset_bottom = 458.0
+theme_override_colors/font_color = Color(0.62152386, 0.62152386, 0.6215238, 1)
+theme_override_fonts/font = ExtResource("1_7jj2f")
+theme_override_font_sizes/font_size = 29
+text = "press to continue"
 horizontal_alignment = 1

@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://o7hr0v68nxav" path="res://assets/cutscenes/3.png" id="4_uiow1"]
 [ext_resource type="Texture2D" uid="uid://bue8ic7htk0sp" path="res://assets/cutscenes/1.png" id="5_v7a8x"]
 [ext_resource type="Texture2D" uid="uid://duy5f6eyhqo7l" path="res://assets/cutscenes/4.png" id="6_prkhv"]
+[ext_resource type="AudioStream" uid="uid://ochqagefyo5c" path="res://assets/cutscenes/start.mp3" id="7_gtt8i"]
+[ext_resource type="AudioStream" uid="uid://dgfmplp0l75nb" path="res://assets/cutscenes/roll.mp3" id="8_sggqm"]
+[ext_resource type="AudioStream" uid="uid://ceervaiaawgl5" path="res://assets/cutscenes/end.mp3" id="9_1mqu7"]
 
 [node name="new_game_cutscene" type="Node2D" unique_id=1670878349]
 script = ExtResource("1_77t35")
@@ -49,6 +52,16 @@ offset_top = 331.0
 offset_right = 859.0
 offset_bottom = 491.0
 texture = ExtResource("6_prkhv")
+
+[node name="start_audio" type="AudioStreamPlayer2D" parent="slot_machine" unique_id=1681370363]
+stream = ExtResource("7_gtt8i")
+
+[node name="roll_audio" type="AudioStreamPlayer2D" parent="slot_machine/start_audio" unique_id=2056230281]
+stream = ExtResource("8_sggqm")
+parameters/looping = true
+
+[node name="end_audio" type="AudioStreamPlayer2D" parent="slot_machine/start_audio/roll_audio" unique_id=897474158]
+stream = ExtResource("9_1mqu7")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1678305814]
 
