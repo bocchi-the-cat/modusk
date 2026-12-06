@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dx400nkt2fjqu" path="res://assets/hotbar/hoe.png" id="5_5pd8h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vk0nk"]
-bg_color = Color(0, 0, 0, 0.3882353)
+bg_color = Color(0, 0, 0, 0.8156863)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b2wvb"]
 
@@ -80,11 +80,12 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -121.0
+offset_left = -302.0
 offset_top = -56.0
+offset_right = -181.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.18169996, 0.46, 0.1564, 1)
+theme_override_colors/font_color = Color(0.30809993, 0.78, 0.26519996, 1)
 theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 63
 theme_override_styles/normal = SubResource("StyleBoxFlat_vk0nk")
