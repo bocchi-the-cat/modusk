@@ -63,14 +63,12 @@ func _ready() -> void:
 	$some_time_later_scene/CanvasLayer/press_to_continue.show()
 	await Globals.wait_for_continue()
 	
-	$CanvasLayer/aether_dialogue_box/textbox_texture.hide()
-	$CanvasLayer/ui_scene.show()
-	$some_time_later_scene/CanvasLayer.hide()
 	
-	
+	get_tree().change_scene_to_file("res://scenes/oakhaven_org.tscn")
 	
 	# TODO make the game finnaly lol
-
+	# TODO give the place a name like
+	# Aerie, Oakhaven,...
 
 
 

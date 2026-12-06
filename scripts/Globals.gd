@@ -4,6 +4,12 @@ extends Node
 var money: int = 0
 var textbox: String = ""
 
+
+
+
+
+
+
 func wait(time: Variant) -> void:
 	var seconds: float
 

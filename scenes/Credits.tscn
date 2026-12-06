@@ -17,17 +17,24 @@ script = ExtResource("1_spvsy")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1336069493]
 custom_minimum_size = Vector2(1152, 648)
 custom_maximum_size = Vector2(1152, 648)
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -336.0
+offset_top = -189.0
+offset_right = 336.0
+offset_bottom = 189.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(5.4147094e-08, 0.16769385, 0.18822417, 1)
 
 [node name="credits_label" type="Label" parent="ColorRect" unique_id=884125137]
-layout_mode = 0
-offset_right = 279.0
-offset_bottom = 23.0
+layout_mode = 1
+offset_right = 1062.0
+offset_bottom = 550.0
 theme_override_fonts/font = ExtResource("2_gw1d4")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 34
 text = "GENERAL:
 
 Wooden Hotbar Texture: Keruto.itch.io
@@ -37,7 +44,6 @@ Font:                  Riciery Leal
 
 SFX:
 \"slot machine reels sound\" on Pixabay.com"
-vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1087813514]
 layout_mode = 1
