@@ -6,12 +6,13 @@ extends Node2D
 func _ready() -> void:
 	$some_time_later_scene/CanvasLayer/press_to_continue.hide() #hide individually to trigger a bit later
 	$some_time_later_scene/CanvasLayer.hide()
-	$CanvasLayer/ui_scene/hotbar_under.hide()
 	$CanvasLayer/ui_scene/money.show()
 	$"slot_machine/3".hide() #haha PI numbers im so funny
 	$"slot_machine/1".hide() #420 is too old
 	$"slot_machine/4".hide() #67 and 69 is a 2 digit
 	Globals.money = 5
+	Globals.textbox = "..." #really funny fix in case it loves to skip dialogue
+	await Globals.wait_for_continue()
 	Globals.textbox = "one more."
 	await Globals.wait_for_continue()
 	Globals.textbox = "just one more spin."
@@ -35,7 +36,7 @@ func _ready() -> void:
 	#done first part
 	
 	# repetetive af but it works ig??
-	Globals.textbox = ""
+	Globals.textbox = "..."
 	await Globals.wait_for_continue()
 	Globals.textbox = "i..."
 	await Globals.wait_for_continue()
@@ -65,10 +66,7 @@ func _ready() -> void:
 	
 	
 	get_tree().change_scene_to_file("res://scenes/oakhaven_org.tscn")
-	
-	# TODO make the game finnaly lol
-	# TODO give the place a name like
-	# Aerie, Oakhaven,...
+
 
 
 

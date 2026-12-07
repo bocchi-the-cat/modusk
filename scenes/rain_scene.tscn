@@ -15,10 +15,16 @@ scale_max = 3.0
 
 [node name="rain_scene" type="Node2D" unique_id=1038252582]
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1588508424]
+position = Vector2(593, -104)
+rotation = 0.11868239
+color = Color(0.6378432, 0.6378432, 0.6378431, 1)
+
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=863185416]
-position = Vector2(580, -53)
+position = Vector2(593, -104)
+rotation = 0.11868239
 amount = 3000
 texture = ExtResource("1_5p2qr")
-lifetime = 1.01
+lifetime = 1.17
 randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_bw6k5")

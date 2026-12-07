@@ -1,7 +1,11 @@
 [gd_scene format=4 uid="uid://dgmm22irlh7q8"]
 
 [ext_resource type="PackedScene" uid="uid://d181sa6djur1f" path="res://scenes/ui_scene.tscn" id="1_lkod3"]
+[ext_resource type="Script" uid="uid://cfjpdbwph8sgt" path="res://scripts/oakhaven_org.gd" id="1_xf1d1"]
 [ext_resource type="Texture2D" uid="uid://d3vgpne5qep1j" path="res://assets/oakwood/tilemap_org.png" id="2_6atj5"]
+[ext_resource type="PackedScene" uid="uid://dhkfk2tl0hk3q" path="res://scenes/rain_scene.tscn" id="4_snlfn"]
+[ext_resource type="Script" uid="uid://2u38cy2dcidd" path="res://scripts/player.gd" id="5_cmsjr"]
+[ext_resource type="Texture2D" uid="uid://xjjugokhyo4o" path="res://assets/characters/aether/aether_spritesheet.png" id="6_14a7q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xf1d1"]
 texture = ExtResource("2_6atj5")
@@ -146,7 +150,137 @@ texture = ExtResource("2_6atj5")
 [sub_resource type="TileSet" id="TileSet_204wl"]
 sources/0 = SubResource("TileSetAtlasSource_xf1d1")
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cmsjr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kptn8"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(0, 25, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51s8c"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(0, 50, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifrq6"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(0, 0, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncvn4"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(0, 75, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t71kx"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(15, 25, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyxli"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(30, 25, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsyg8"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(15, 50, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nbod"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(30, 50, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhasw"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(15, 0, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvcop"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(30, 0, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xu23j"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(15, 75, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v27yb"]
+atlas = ExtResource("6_14a7q")
+region = Rect2(30, 75, 15, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_14a7q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kptn8")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51s8c")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ifrq6")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncvn4")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t71kx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eyxli")
+}],
+"loop": 1,
+"name": &"walking_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsyg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nbod")
+}],
+"loop": 1,
+"name": &"walking_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhasw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvcop")
+}],
+"loop": 1,
+"name": &"walking_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xu23j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v27yb")
+}],
+"loop": 1,
+"name": &"walking_up",
+"speed": 5.0
+}]
+
 [node name="oakhaven_org" type="Node2D" unique_id=228455827]
+script = ExtResource("1_xf1d1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1917612603]
 
@@ -186,3 +320,17 @@ tile_set = SubResource("TileSet_204wl")
 scale = Vector2(3.5, 3.5)
 tile_map_data = PackedByteArray("AAACAAMAAAADAAAAAAACAAEAAAADAAAAAAACAAIAAAADAAEAAAAEAAEAAAADAAIAAAAEAAIAAAADAAEAAAAEAAMAAAADAAAAAAAEAAQAAAADAAEAAAAEAAcAAAADAAAAAAAEAAgAAAADAAEAAAACAAcAAAACAAIAAAACAAgAAAACAAMAAAAAAAIAAAACAAIAAAAAAAMAAAACAAMAAAABAAAAAAACAAAAAAABAAEAAAACAAEAAAADAAgAAAADAAAAAAADAAkAAAADAAEAAAABAAgAAAADAAMAAAABAAkAAAADAAEAAAAAAAcAAAACAAAAAAAAAAgAAAACAAEAAAABAAIAAAADAAAAAAABAAMAAAADAAEAAAADAAIAAAADAAAAAAADAAMAAAADAAEAAAADAAAAAAACAAIAAAADAAEAAAACAAMAAAADAAQAAAADAAIAAAABAAQAAAADAAIAAAAAAAQAAAADAAIAAAAEAAAAAAADAAIAAAAEAAkAAAACAAAAAAACAAkAAAADAAIAAAAAAAkAAAADAAIAAAABAAcAAAADAAMAAAADAAcAAAADAAMAAAAAAAEAAAADAAMAAAAAAAAAAAADAAMAAAACAAAAAAADAAMAAAAMAAAAAAADAAAAAAAMAAEAAAADAAEAAAAMAAIAAAADAAIAAAANAAIAAAADAAIAAAANAAEAAAADAAIAAAANAAAAAAADAAMAAAANAAMAAAADAAMAAAABAAsAAAADAAMAAAAEAAoAAAACAAEAAAAEAAsAAAADAAIAAAADAAsAAAADAAIAAAADAAoAAAADAAIAAAACAAoAAAACAAAAAAABAAoAAAADAAIAAAAAAAoAAAACAAIAAAAAAAsAAAACAAMAAAACAAsAAAACAAEAAAAFAAgAAAADAAIAAAAGAAkAAAADAAIAAAAGAAoAAAADAAIAAAAFAAoAAAADAAIAAAAFAAkAAAADAAMAAAAFAAsAAAADAAMAAAAGAAsAAAADAAMAAAAHAAoAAAACAAAAAAAHAAsAAAACAAEAAAAIAAoAAAACAAAAAAAIAAsAAAACAAEAAAAMAAMAAAADAAYAAAAJAAsAAAAFAAYAAAAKAAsAAAAFAAcAAAALAAsAAAAFAAcAAAAMAAsAAAAFAAcAAAANAAsAAAAFAAYAAAAOAAsAAAAFAAcAAAAOAAAAAAAGAAYAAAAOAAEAAAAGAAYAAAAOAAIAAAAGAAYAAAAOAAMAAAAGAAYAAAAOAAQAAAAGAAYAAAASAAAAAAAGAAYAAAASAAEAAAAGAAYAAAASAAIAAAAGAAYAAAATAAIAAAAGAAYAAAATAAMAAAAGAAYAAAATAAQAAAAGAAYAAAAUAAQAAAAGAAYAAAAUAAIAAAACAAIAAAAUAAMAAAACAAMAAAAUAAEAAAADAAIAAAATAAAAAAADAAIAAAATAAEAAAADAAMAAAAUAAAAAAADAAMAAAAUAAUAAAAFAAcAAAAUAAYAAAAFAAYAAAAUAAcAAAAFAAcAAAAUAAgAAAAFAAYAAAAUAAkAAAAFAAYAAAAUAAoAAAAFAAYAAAAUAAsAAAAFAAcAAAATAAsAAAAFAAcAAAASAAsAAAAFAAcAAAARAAsAAAAFAAYAAAAQAAsAAAAFAAYAAAAPAAsAAAAFAAcAAAA=")
 tile_set = SubResource("TileSet_204wl")
+
+[node name="rain_scene" parent="." unique_id=1038252582 instance=ExtResource("4_snlfn")]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=2003061752]
+motion_mode = 1
+script = ExtResource("5_cmsjr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1433148878]
+shape = SubResource("CapsuleShape2D_cmsjr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=169994674]
+sprite_frames = SubResource("SpriteFrames_14a7q")
+animation = &"idle_left"
+frame_progress = 0.64340174

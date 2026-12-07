@@ -3,11 +3,9 @@
 [ext_resource type="Script" uid="uid://bgbfnn3hcamsw" path="res://scripts/ui_scene.gd" id="1_8ysb5"]
 [ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="1_femh2"]
 [ext_resource type="Script" uid="uid://cpmpn6sm3qxtf" path="res://label.gd" id="1_jy7lt"]
-[ext_resource type="Texture2D" uid="uid://bkiej5awfdswu" path="res://assets/hotbar/UnderTexture.png" id="1_uymlc"]
-[ext_resource type="Texture2D" uid="uid://bff8v7wmecse0" path="res://assets/hotbar/decoration.png" id="2_8ysb5"]
 [ext_resource type="Texture2D" uid="uid://c3ix5q3211njs" path="res://assets/hotbar/bucket_empty.png" id="3_rrc76"]
 [ext_resource type="Texture2D" uid="uid://dcgnhsmqux8wn" path="res://assets/hotbar/bucket_filled.png" id="4_yij05"]
-[ext_resource type="Texture2D" uid="uid://dx400nkt2fjqu" path="res://assets/hotbar/hoe.png" id="5_5pd8h"]
+[ext_resource type="Script" uid="uid://oleshvarficv" path="res://scripts/bucket_amount.gd" id="6_7onhe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vk0nk"]
 bg_color = Color(0, 0, 0, 0.8156863)
@@ -23,68 +21,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8ysb5")
 
-[node name="hotbar_under" type="TextureRect" parent="." unique_id=308573796]
-custom_minimum_size = Vector2(550, 96)
-custom_maximum_size = Vector2(550, 96)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -275.0
-offset_top = -96.0
-offset_right = 275.0
-grow_horizontal = 2
-grow_vertical = 0
-texture = ExtResource("1_uymlc")
-
-[node name="bucket_empty" type="Sprite2D" parent="hotbar_under" unique_id=1296526264]
-position = Vector2(53.000008, 47.999985)
-scale = Vector2(4.897059, 3.995907)
-texture = ExtResource("3_rrc76")
-offset = Vector2(0.975, 0.035)
-
-[node name="bucket_filled" type="Sprite2D" parent="hotbar_under" unique_id=2081714150]
-position = Vector2(53, 48)
-scale = Vector2(4.897059, 3.995907)
-texture = ExtResource("4_yij05")
-offset = Vector2(0.975, 0.035)
-
-[node name="hoe" type="Sprite2D" parent="hotbar_under" unique_id=1950669274]
-position = Vector2(53, 48)
-scale = Vector2(4.897059, 3.995907)
-texture = ExtResource("5_5pd8h")
-offset = Vector2(18, 0)
-
-[node name="hotbar_decoration" type="TextureRect" parent="hotbar_under" unique_id=1232410488]
-custom_minimum_size = Vector2(550, 96)
-custom_maximum_size = Vector2(550, 96)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -275.0
-offset_top = -96.0
-offset_right = 275.0
-grow_horizontal = 2
-grow_vertical = 0
-texture = ExtResource("2_8ysb5")
-
 [node name="money" type="Label" parent="." unique_id=815611221]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -302.0
-offset_top = -56.0
-offset_right = -181.0
-grow_horizontal = 0
-grow_vertical = 0
+offset_right = 121.0
+offset_bottom = 56.0
 theme_override_colors/font_color = Color(0.30809993, 0.78, 0.26519996, 1)
 theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 63
@@ -93,3 +33,43 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_b2wvb")
 text = "420"
 horizontal_alignment = 2
 script = ExtResource("1_jy7lt")
+
+[node name="bucket_empty" type="TextureRect" parent="." unique_id=19498432]
+layout_mode = 0
+offset_top = 53.0
+offset_right = 40.0
+offset_bottom = 93.0
+texture = ExtResource("3_rrc76")
+
+[node name="bucket_filled" type="TextureRect" parent="." unique_id=623945128]
+layout_mode = 0
+offset_top = 53.0
+offset_right = 40.0
+offset_bottom = 93.0
+texture = ExtResource("4_yij05")
+
+[node name="bucket_refill" type="Label" parent="." unique_id=4913345]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.452
+anchor_bottom = 0.5
+offset_left = 38.0
+offset_top = 54.0
+offset_right = -1529.704
+offset_bottom = -233.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_femh2")
+theme_override_font_sizes/font_size = 19
+text = "REFILL NEEDED"
+autowrap_mode = 2
+
+[node name="bucket_amount" type="Label" parent="." unique_id=1153205700]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 58.0
+offset_right = 88.0
+offset_bottom = 89.0
+theme_override_fonts/font = ExtResource("1_femh2")
+theme_override_font_sizes/font_size = 35
+text = "9"
+script = ExtResource("6_7onhe")
