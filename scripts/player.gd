@@ -4,7 +4,7 @@ var dir = "down"
 
 func _physics_process(_delta):
 	var input = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	velocity = input * 250.0
+	velocity = input * 300.0
 	move_and_slide()
 
 	if input != Vector2.ZERO:
