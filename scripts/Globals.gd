@@ -12,6 +12,19 @@ var day: int = 1
 
 
 
+func roll_verity() -> String:
+	var roll = randi_range(1, 100)
+	if roll <= 50:
+		return "common"
+	elif roll <= 75:
+		return "uncommon"
+	elif roll <= 90:
+		return "rare"
+	elif roll <= 98:
+		return "epic"
+	else:
+		return "legendary"
+
 func wait(time: Variant) -> void:
 	var seconds: float
 

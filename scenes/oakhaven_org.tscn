@@ -320,6 +320,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7y3yr"]
+size = Vector2(57, 53)
+
 [node name="oakhaven_org" type="Node2D" unique_id=228455827]
 script = ExtResource("1_xf1d1")
 
@@ -378,3 +381,9 @@ shape = SubResource("RectangleShape2D_14a7q")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=169994674]
 sprite_frames = SubResource("SpriteFrames_14a7q")
 animation = &"walking_up"
+
+[node name="door_trigger" type="Area2D" parent="." unique_id=1835891049]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door_trigger" unique_id=1072534847]
+position = Vector2(476.5, 200.5)
+shape = SubResource("RectangleShape2D_7y3yr")
