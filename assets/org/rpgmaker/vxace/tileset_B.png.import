@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3vgpne5qep1j"
-path="res://.godot/imported/tilemap_org.png-f99bb66c41a992eebc9ed678934b7295.ctex"
+uid="uid://crhk4yql2ygo"
+path="res://.godot/imported/tileset_B.png-89a2a3a36ae102f024271bce1ede540d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/oakwood/tilemap_org.png"
-dest_files=["res://.godot/imported/tilemap_org.png-f99bb66c41a992eebc9ed678934b7295.ctex"]
+source_file="res://assets/org/rpgmaker/vxace/tileset_B.png"
+dest_files=["res://.godot/imported/tileset_B.png-89a2a3a36ae102f024271bce1ede540d.ctex"]
 
 [params]
 

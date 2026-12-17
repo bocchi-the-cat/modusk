@@ -6,6 +6,7 @@ var textbox: String = ""
 var bucket_fullness: int = 0 #0-5 water amount
 var is_raining = true
 var day: int = 1
+var tutorial: int = 1
 
 
 

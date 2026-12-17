@@ -2,12 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://d181sa6djur1f" path="res://scenes/ui_scene.tscn" id="1_lkod3"]
 [ext_resource type="Script" uid="uid://cfjpdbwph8sgt" path="res://scripts/oakhaven_org.gd" id="1_xf1d1"]
-[ext_resource type="Texture2D" uid="uid://d3vgpne5qep1j" path="res://assets/oakwood/tilemap_org.png" id="2_6atj5"]
+[ext_resource type="Texture2D" uid="uid://d3vgpne5qep1j" path="res://assets/oakwood/tilemap_oak.png" id="2_6atj5"]
 [ext_resource type="PackedScene" uid="uid://dhkfk2tl0hk3q" path="res://scenes/rain_scene.tscn" id="4_snlfn"]
 [ext_resource type="Script" uid="uid://2u38cy2dcidd" path="res://scripts/player.gd" id="5_cmsjr"]
 [ext_resource type="Texture2D" uid="uid://xjjugokhyo4o" path="res://assets/characters/aether/aether_spritesheet.png" id="6_14a7q"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xf1d1"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_14a7q"]
 texture = ExtResource("2_6atj5")
 0:0/0 = 0
 1:0/0 = 0
@@ -188,7 +188,7 @@ texture = ExtResource("2_6atj5")
 
 [sub_resource type="TileSet" id="TileSet_204wl"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_xf1d1")
+sources/0 = SubResource("TileSetAtlasSource_14a7q")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_14a7q"]
 size = Vector2(17.470398, 31.325302)
@@ -321,7 +321,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7y3yr"]
-size = Vector2(57, 53)
+size = Vector2(57, 26)
 
 [node name="oakhaven_org" type="Node2D" unique_id=228455827]
 script = ExtResource("1_xf1d1")
@@ -385,5 +385,7 @@ animation = &"walking_up"
 [node name="door_trigger" type="Area2D" parent="." unique_id=1835891049]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="door_trigger" unique_id=1072534847]
-position = Vector2(476.5, 200.5)
+position = Vector2(476.5, 187)
 shape = SubResource("RectangleShape2D_7y3yr")
+
+[connection signal="body_entered" from="door_trigger" to="player" method="_on_door_trigger_body_entered"]
