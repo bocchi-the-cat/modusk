@@ -388,4 +388,4 @@ animation = &"walking_up"
 position = Vector2(476.5, 187)
 shape = SubResource("RectangleShape2D_7y3yr")
 
-[connection signal="body_entered" from="door_trigger" to="player" method="_on_door_trigger_body_entered"]
+[connection signal="body_entered" from="door_trigger" to="player" method="_on_door_trigger_body_entered_TO_ORG"]

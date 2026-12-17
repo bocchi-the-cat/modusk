@@ -17,5 +17,9 @@ func _physics_process(_delta):
 		$AnimatedSprite2D.play("idle_" + dir)
 
 
-func _on_door_trigger_body_entered(body: Node2D) -> void: #enters the orphanage
+func _on_door_trigger_body_entered_TO_ORG(body: Node2D) -> void: #enters the orphanage
+	get_tree().change_scene_to_file("res://scenes/org_inside.tscn")
+
+
+func _on_door_trigger_body_entered_TO_OUTSIDE(body: Node2D) -> void: #exits the orphanage
 	get_tree().change_scene_to_file("res://scenes/org_inside.tscn")
