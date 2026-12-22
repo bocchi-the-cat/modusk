@@ -11,7 +11,7 @@ offset_left = -2.0
 offset_top = 1.0
 offset_right = 1155.0
 offset_bottom = 650.0
-color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+color = Color(0.07058824, 0.07058824, 0.07058824, 1)
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1025757127]
 anchors_preset = 8
@@ -36,7 +36,7 @@ offset_left = 219.0
 offset_top = 350.0
 offset_right = 918.0
 offset_bottom = 458.0
-theme_override_colors/font_color = Color(0.62152386, 0.62152386, 0.6215238, 1)
+theme_override_colors/font_color = Color(0.41595402, 0.41600156, 0.45484614, 1)
 theme_override_fonts/font = ExtResource("1_7jj2f")
 theme_override_font_sizes/font_size = 29
 text = "press to continue"
