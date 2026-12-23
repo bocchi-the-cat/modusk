@@ -4,11 +4,32 @@
 [ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="1_femh2"]
 [ext_resource type="Script" uid="uid://cpmpn6sm3qxtf" path="res://scripts/money.gd" id="1_jy7lt"]
 [ext_resource type="Script" uid="uid://dcmwt1mf7ugn5" path="res://scripts/day_counter.gd" id="4_lnhyo"]
+[ext_resource type="Texture2D" uid="uid://dv8l2idydvyd4" path="res://assets/oakwood/tilemap_plants.png" id="5_8ysb5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vk0nk"]
 bg_color = Color(0, 0, 0, 0.8156863)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b2wvb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uymlc"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7onhe"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ysb5"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnhyo"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrc76"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 64, 16, 16)
 
 [node name="ui_scene" type="Control" unique_id=1520158015]
 layout_mode = 3
@@ -45,3 +66,35 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_b2wvb")
 text = "420"
 horizontal_alignment = 2
 script = ExtResource("4_lnhyo")
+
+[node name="layer_seeds" type="CanvasLayer" parent="." unique_id=1999776123]
+
+[node name="carrot" type="TextureRect" parent="layer_seeds" unique_id=228097989]
+offset_top = 116.0
+offset_right = 40.0
+offset_bottom = 156.0
+texture = SubResource("AtlasTexture_uymlc")
+
+[node name="corn" type="TextureRect" parent="layer_seeds" unique_id=1580973705]
+offset_top = 156.0
+offset_right = 40.0
+offset_bottom = 196.0
+texture = SubResource("AtlasTexture_7onhe")
+
+[node name="tomato" type="TextureRect" parent="layer_seeds" unique_id=2025079981]
+offset_top = 196.0
+offset_right = 40.0
+offset_bottom = 236.0
+texture = SubResource("AtlasTexture_8ysb5")
+
+[node name="karfiol" type="TextureRect" parent="layer_seeds" unique_id=660340426]
+offset_top = 236.0
+offset_right = 40.0
+offset_bottom = 276.0
+texture = SubResource("AtlasTexture_lnhyo")
+
+[node name="wheat" type="TextureRect" parent="layer_seeds" unique_id=679422338]
+offset_top = 275.0
+offset_right = 40.0
+offset_bottom = 315.0
+texture = SubResource("AtlasTexture_rrc76")
