@@ -7,7 +7,7 @@ func _ready():
 		get_node("../some_time_later_scene/CanvasLayer").hide()
 
 func _physics_process(_delta):
-	var input = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input * 300.0
 	move_and_slide()
 

@@ -11,5 +11,5 @@ func _process(_delta: float) -> void:
 	if Globals.day == 1 and Globals.farmingtools == false:
 		$chest.show()
 	else:
-		return
 		$chest.hide()
+		return

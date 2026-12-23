@@ -10,18 +10,21 @@ var farmingtools: bool = false
 
 
 
+
+
+
 func roll_verity() -> String:
 	var roll = randi_range(1, 100)
 	if roll <= 50:
-		return "common"
+		return "common" # 50%
 	elif roll <= 75:
-		return "uncommon"
+		return "uncommon" # 25%
 	elif roll <= 90:
-		return "rare"
+		return "rare" # 15%
 	elif roll <= 98:
-		return "epic"
+		return "epic" # 8%
 	else:
-		return "legendary"
+		return "legendary" # 2%
 
 func wait(time: Variant) -> void:
 	var seconds: float
@@ -46,3 +49,4 @@ func wait_for_continue() -> void:
 		
 	while not Input.is_action_just_pressed("ui_accept"):
 		await get_tree().process_frame
+		
