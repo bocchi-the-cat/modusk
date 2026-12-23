@@ -1,0 +1,10 @@
+TODO:
+Intro video (oss/Gre...
+Obtaining seeds
+Obtaning Farmingtools
+Planting and growing
+
+
+
+MISTAKES:
+should've used player as a scene instead :(
