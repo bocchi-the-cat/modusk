@@ -7,4 +7,16 @@ func _ready() -> void:
 	$level2.visible = false
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if Globals.level == 2:
+		$level1.show()
+		$level2.show()
+		$level3.hide()
+	elif Globals.level == 3:
+		$level1.show()
+		$level2.show()
+		$level3.show()
+	else:
+		$level1.show()
+		$level2.hide()
+		$level3.hide()

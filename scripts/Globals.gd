@@ -5,7 +5,7 @@ var money: int = 0
 var textbox: String = ""
 var day: int = 0
 var farmingtools: bool = false
-
+var level: int = 1
 
 
 
