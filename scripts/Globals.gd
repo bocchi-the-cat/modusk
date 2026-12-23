@@ -6,6 +6,63 @@ var textbox: String = ""
 var day: int = 0
 var farmingtools: bool = false
 var level: int = 1
+var selectedseed: int = 0 
+# 0 carrot
+# 1 corn
+# 2 tomato
+# 3 karfiol
+# 4 wheat
+
+var seeds = [3, 0, 0, 0, 0] #player starts with 3 carrot seeds
+
+# 6 rows   0  1  2  3  4  5
+var l1p = [0, 0, 0, 0, 0, 0] # Level 1 Plants
+var l2p = [0, 0, 0, 0, 0, 0] # Level 2 Plants
+var l3p = [0, 0, 0, 0, 0, 0] # Level 3 Plants
+
+# 6 growth days 3 texture stages, start at 
+var l1g = [0, 0, 0, 0, 0, 0] # Level 1 Growth
+var l2g = [0, 0, 0, 0, 0, 0] # Level 2 Growth
+var l3g = [0, 0, 0, 0, 0, 0] # Level 3 Growth
+
+
+
+
+
+func advance_day() -> void: # turbo shit code
+	Globals.day +=1
+	
+	for a in range(6): #loops to check if slot is filles
+		if l1g[a] > 0:
+			l1g[a] += 1
+		if Globals.day == 0 or Globals.day == 2 or Globals.day == 3 or Globals.day == 5 or Globals.day == 7 or Globals.day == 11 or Globals.day == 13 or Globals.day == 17 or Globals.day == 19: # rain check
+			for b in range(6):
+				if l1g[b] > 0:
+					if randi_range(1, 4) < 3: #75% chance to increase growth if raining
+						l1g[b] += 1
+					
+			
+			
+	for c in range(6): #loops to check if slot is filles
+		if l2g[c] > 0:
+			l2g[c] += 1
+		if Globals.day == 0 or Globals.day == 2 or Globals.day == 3 or Globals.day == 5 or Globals.day == 7 or Globals.day == 11 or Globals.day == 13 or Globals.day == 17 or Globals.day == 19: # rain check
+			for d in range(6):
+				if l2g[d] > 0:
+					if randi_range(1, 4) < 3: #75% chance to increase growth if raining
+						l2g[d] += 1
+
+	for e in range(6): #loops to check if slot is filles
+		if l3g[e] > 0:
+			l3g[e] += 1
+		if Globals.day == 0 or Globals.day == 2 or Globals.day == 3 or Globals.day == 5 or Globals.day == 7 or Globals.day == 11 or Globals.day == 13 or Globals.day == 17 or Globals.day == 19: # rain check
+			for f in range(6):
+				if l3g[f] > 0:
+					if randi_range(1, 4) < 3: #75% chance to increase growth if raining
+						l3g[f] += 1
+
+
+
 
 
 
@@ -50,3 +107,24 @@ func wait_for_continue() -> void:
 	while not Input.is_action_just_pressed("ui_accept"):
 		await get_tree().process_frame
 		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("cheats"):
+		for i in range(Globals.seeds.size()): #gets size and repeats untill all filled
+			Globals.seeds[i] += 3             # basically python!!

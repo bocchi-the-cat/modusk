@@ -45,6 +45,7 @@ func _on_door_trigger_body_entered_TO_OUTSIDE(body: Node2D) -> void: #exits the 
 		return
 	if Globals.farmingtools == true:
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/oakhaven_org.tscn")
+		#player will spawn at spawn location, i dont know how to fix it if i dont wanna use a shitton of variable + i ahve better things to do
 	# line above written by AI.
 	# i have no idea how i was supposed to figure out to use call_deferrred instead of just change scene
 
@@ -64,7 +65,7 @@ func _on_bed_trigger_body_entered(_body: Node2D) -> void: # shitcode, dont ever 
 	get_parent().get_node("CanvasModulate").show()
 	get_node("../some_time_later_scene/CanvasLayer").hide()
 	position.x -= 60.0 # 60px to left, just enough
-	Globals.day += 1
+	Globals.advance_day()
 
 
 

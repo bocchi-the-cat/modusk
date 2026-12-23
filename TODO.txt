@@ -3,7 +3,3 @@ Intro video
 Obtaining seeds + minigame
 Planting and growing
 
-
-
-MISTAKES:
-should've used player as a scene instead :(
