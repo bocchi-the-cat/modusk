@@ -1,7 +1,6 @@
 TODO:
 Intro video (oss/Gre...
-Obtaining seeds
-Obtaning Farmingtools
+Obtaining seeds + minigame
 Planting and growing
 
 

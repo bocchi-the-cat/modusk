@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cisvf0mo4hmb0"]
 
 [ext_resource type="PackedScene" uid="uid://d181sa6djur1f" path="res://scenes/ui_scene.tscn" id="1_5cwy5"]
+[ext_resource type="Script" uid="uid://4344eq55q0jc" path="res://scripts/org_inside.gd" id="1_b3ynj"]
 [ext_resource type="Texture2D" uid="uid://d4cm5xxfkvqkl" path="res://assets/org/atlas_16x.png" id="2_5cwy5"]
 [ext_resource type="Texture2D" uid="uid://d3vgpne5qep1j" path="res://assets/oakwood/tilemap_oak.png" id="2_lfpw8"]
 [ext_resource type="Script" uid="uid://2u38cy2dcidd" path="res://scripts/player.gd" id="4_46k1h"]
@@ -800,7 +801,9 @@ texture = ExtResource("2_5cwy5")
 15:13/0 = 0
 15:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 8, -8, -8, -8, -8, 8)
 16:13/0 = 0
+16:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 1.2590122, 8, 1.2590122, 8, 8, -8, 8)
 17:13/0 = 0
+17:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 1.2590122, 8, 1.2590122, 8, 8, -8, 8)
 18:13/0 = 0
 19:13/0 = 0
 20:13/0 = 0
@@ -855,7 +858,9 @@ texture = ExtResource("2_5cwy5")
 15:14/0 = 0
 15:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.2374573, 1.6187286, 4.3166103, 8, -5.036044, 8, -4.6763268, 1.7985878)
 16:14/0 = 0
+16:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 17:14/0 = 0
+17:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 18:14/0 = 0
 19:14/0 = 0
 20:14/0 = 0
@@ -950,6 +955,9 @@ texture = ExtResource("2_5cwy5")
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_lfpw8")
 sources/0 = SubResource("TileSetAtlasSource_0cjbo")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7cf4t"]
+size = Vector2(121, 101.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7y3yr"]
 size = Vector2(18.28572, 19.428543)
@@ -1088,6 +1096,7 @@ animations = [{
 }]
 
 [node name="OrgInside" type="Node2D" unique_id=919489860]
+script = ExtResource("1_b3ynj")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=247728996]
 offset_left = -92.0
@@ -1101,7 +1110,6 @@ scale = Vector2(3.499999, 3.499999)
 color = Color(0.67068917, 0.6706896, 0.6706893, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1077854190]
-visible = false
 
 [node name="ui_scene" parent="CanvasLayer" unique_id=1520158015 instance=ExtResource("1_5cwy5")]
 
@@ -1121,17 +1129,31 @@ scale = Vector2(3.4999998, 3.4999998)
 tile_map_data = PackedByteArray("AAALAAIAAQAEAAcAAAALAAMAAQAFAAcAAAALAAQAAQAEAAcAAAALAAYAAQAEAAcAAAALAAcAAQAFAAcAAAAMAAIAAQAFAAcAAAANAAIAAQAEAAcAAAAOAAIAAQAFAAcAAAAPAAIAAQAEAAcAAAAQAAIAAQAFAAcAAAARAAIAAQAEAAcAAAARAAMAAQAFAAcAAAARAAQAAQAEAAcAAAARAAUAAQAFAAcAAAARAAYAAQAEAAcAAAARAAcAAQAFAAcAAAAQAAcAAQAEAAcAAAAPAAcAAQAFAAcAAAAOAAcAAQAEAAcAAAANAAcAAQAFAAcAAAAMAAcAAQAEAAcAAAANAAYAAQAEAAcAAAAOAAYAAQAFAAcAAAAPAAYAAQAEAAcAAAAQAAYAAQAFAAcAAAAMAAUAAQAEAAcAAAANAAUAAQAFAAcAAAAOAAUAAQAEAAcAAAAPAAUAAQAFAAcAAAAQAAUAAQAEAAcAAAAMAAQAAQAFAAcAAAANAAQAAQAEAAcAAAAOAAQAAQAFAAcAAAAPAAQAAQAEAAcAAAAQAAQAAQAFAAcAAAAPAAMAAQAFAAcAAAAOAAMAAQAEAAcAAAANAAMAAQAFAAcAAAAMAAMAAQAEAAcAAAAQAAMAAQAEAAcAAAAMAAYAAQAFAAcAAAALAAUAAQAFAAcAAAAGAAQAAQAPAAcAAAA=")
 tile_set = SubResource("TileSet_46k1h")
 
-[node name="noninteractibledeco" type="TileMapLayer" parent="." unique_id=281591309]
+[node name="deco" type="TileMapLayer" parent="." unique_id=281591309]
 position = Vector2(0, 3.0517578e-05)
 scale = Vector2(3.4999998, 3.4999998)
 tile_map_data = PackedByteArray("AAAJAAIAAQAIAAoAAAAJAAMAAQAIAAsAAAAKAAIAAQAJAAoAAAAKAAMAAQAJAAsAAAAHAAIAAQAIAAgAAAAHAAMAAQAIAAkAAAAIAAIAAQAJAAgAAAAIAAMAAQAJAAkAAAADAAIAAQAIAAgAAAADAAMAAQAIAAkAAAAEAAIAAQAJAAgAAAAEAAMAAQAJAAkAAAAFAAIAAQAIAAoAAAAFAAMAAQAIAAsAAAAGAAIAAQAJAAoAAAAGAAMAAQAJAAsAAAAFAAQAAQAMAAcAAAAFAAUAAQAMAAgAAAAFAAYAAQAMAAkAAAAGAAQAAQANAAcAAAAGAAUAAQANAAgAAAAGAAYAAQANAAkAAAAHAAQAAQAOAAcAAAAHAAUAAQAOAAgAAAAHAAYAAQAOAAkAAAAOAAgAAQAVAAAAAAAOAAkAAQAVAAEAAAAPAAgAAQAWAAAAAAAPAAkAAQAWAAEAAAAQAAIAAQAOAA0AAAARAAIAAQAPAA0AAAARAAMAAQAMAA4AAAARAAQAAQAMAA8AAAAQAAMAAQAJAA4AAAAQAAQAAQAJAA8AAAAPAAEAAQAOAA4AAAAPAAIAAQAOAA8AAAAOAAEAAQAPAA4AAAAOAAIAAQAPAA8AAAAMAAEAAQAVAA4AAAAMAAIAAQAVAA8AAAALAAEAAQAUAA4AAAALAAIAAQAUAA8AAAA=")
 tile_set = SubResource("TileSet_46k1h")
 
-[node name="noninteractibledeco2" type="TileMapLayer" parent="." unique_id=1299979707]
+[node name="deco2" type="TileMapLayer" parent="." unique_id=1299979707]
 position = Vector2(0, 3.0517578e-05)
 scale = Vector2(3.4999998, 3.4999998)
 tile_map_data = PackedByteArray("AAAIAAUAAQAPAAgAAAAEAAUAAQAPAAYAAAAGAAYAAQAPAAkAAAARAAUAAQARAA0AAAARAAYAAQARAA4AAAAQAAUAAQAQAA0AAAAQAAYAAQAQAA4AAAAPAAUAAQARAA0AAAAPAAYAAQARAA4AAAA=")
 tile_set = SubResource("TileSet_46k1h")
+
+[node name="chest" type="TileMapLayer" parent="." unique_id=396943370]
+position = Vector2(0, 3.0517578e-05)
+scale = Vector2(3.4999998, 3.4999998)
+tile_map_data = PackedByteArray("AAAKAAUAAQAXAAIAAAA=")
+tile_set = SubResource("TileSet_46k1h")
+
+[node name="chest_trigger" type="Area2D" parent="chest" unique_id=20756391]
+position = Vector2(0, -8.719308e-06)
+scale = Vector2(0.2857143, 0.2857143)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chest/chest_trigger" unique_id=25377238]
+position = Vector2(586, 307)
+shape = SubResource("RectangleShape2D_7cf4t")
 
 [node name="door_trigger" type="Area2D" parent="." unique_id=1508726604]
 scale = Vector2(3.5, 3.5)
@@ -1170,5 +1192,6 @@ position = Vector2(0, 3.0517578e-05)
 scale = Vector2(3.4999998, 3.4999998)
 tile_set = SubResource("TileSet_46k1h")
 
+[connection signal="body_entered" from="chest/chest_trigger" to="player" method="_on_chest_farmingtools_trigger_body_entered"]
 [connection signal="body_entered" from="door_trigger" to="player" method="_on_door_trigger_body_entered_TO_OUTSIDE"]
 [connection signal="body_entered" from="bed_trigger" to="player" method="_on_bed_trigger_body_entered"]

@@ -3,10 +3,8 @@ extends Node
 
 var money: int = 0
 var textbox: String = ""
-var bucket_fullness: int = 0 #0-5 water amount
 var day: int = 0
-var tutorial: int = 1
-
+var farmingtools: bool = false
 
 
 

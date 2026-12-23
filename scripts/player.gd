@@ -21,27 +21,57 @@ func _physics_process(_delta):
 		$AnimatedSprite2D.play("idle_" + dir)
 
 
+
+
+
+
+
+
+
+
+
+
+
 func _on_door_trigger_body_entered_TO_ORG(body: Node2D) -> void: #enters the orphanage
 	if body != self:
 		return
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/org_inside.tscn")
 
 
+
+
 func _on_door_trigger_body_entered_TO_OUTSIDE(body: Node2D) -> void: #exits the orphanage
 	if body != self:
 		return
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/oakhaven_org.tscn")
+	if Globals.farmingtools == true:
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/oakhaven_org.tscn")
+	# line above written by AI.
+	# i have no idea how i was supposed to figure out to use call_deferrred instead of just change scene
 
 
-func _on_bed_trigger_body_entered(body: Node2D) -> void: # shitcode, dont ever touch again
-	if body != self:
+
+
+func _on_bed_trigger_body_entered(_body: Node2D) -> void: # shitcode, dont ever touch again
+	if _body != self:
 		return
 	if not has_node("../some_time_later_scene/CanvasLayer") or not get_parent().has_node("CanvasModulate"):
+		return
+	if Globals.day == 1 and Globals.farmingtools == false: #softlock check 
 		return
 	get_parent().get_node("CanvasModulate").hide()
 	get_node("../some_time_later_scene/CanvasLayer").show()
 	await Globals.wait_for_continue()
 	get_parent().get_node("CanvasModulate").show()
 	get_node("../some_time_later_scene/CanvasLayer").hide()
-	position.x -= 60.0 # moves 60 pixels left
+	position.x -= 60.0 # 60px to left, just enough
 	Globals.day += 1
+
+
+
+
+func _on_chest_farmingtools_trigger_body_entered(_body: Node2D) -> void:
+	if _body != self:
+		return
+	if Globals.day == 1 and Globals.farmingtools == false:
+		Globals.farmingtools = true
+		get_parent().get_node("chest").hide()

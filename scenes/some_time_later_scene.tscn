@@ -5,6 +5,7 @@
 [node name="some_time_later_scene" type="Node2D" unique_id=1070122426]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=239432676]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1681713677]
 offset_left = -2.0
