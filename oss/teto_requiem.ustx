@@ -306,12 +306,14 @@ tracks:
 - singer: 重音テト音声ライブラリー
   phonemizer: OpenUtau.Plugin.Builtin.EnXSampaPhonemizer
   renderer_settings:
-    renderer: WORLDLINE-R
+    renderer: CLASSIC
+    resampler: moresampler.exe
+    wavtool: moresampler.exe
   track_name: lead
   track_color: Blue
   mute: false
   solo: false
-  volume: 0
+  volume: 6
   pan: 0
   track_expressions: []
   voice_color_names:
@@ -319,8 +321,36 @@ tracks:
 - singer: 重音テト音声ライブラリー
   phonemizer: OpenUtau.Plugin.Builtin.EnXSampaPhonemizer
   renderer_settings:
-    renderer: WORLDLINE-R
+    renderer: CLASSIC
+    resampler: moresampler.exe
+    wavtool: moresampler.exe
+  track_name: self
+  track_color: Blue
+  mute: false
+  solo: false
+  volume: 2
+  pan: -100
+  track_expressions: []
+  voice_color_names:
+  - ""
+- singer: 重音テト音声ライブラリー
+  phonemizer: OpenUtau.Plugin.Builtin.EnXSampaPhonemizer
+  renderer_settings:
+    renderer: CLASSIC
+    resampler: worldline
+    wavtool: convergence
   track_name: harm
+  track_color: Blue
+  mute: false
+  solo: false
+  volume: 2
+  pan: 100
+  track_expressions: []
+  voice_color_names:
+  - ""
+- phonemizer: OpenUtau.Core.DefaultPhonemizer
+  renderer_settings: {}
+  track_name: Track4
   track_color: Blue
   mute: false
   solo: false
@@ -399,7 +429,7 @@ voice_parts:
   - position: 1680
     duration: 240
     tone: 62
-    lyric: re
+    lyric: rek
     pitch:
       data:
       - {x: -40, y: -40, shape: io}
@@ -414,11 +444,11 @@ voice_parts:
   - position: 1920
     duration: 240
     tone: 60
-    lyric: qui
+    lyric: wee
     pitch:
       data:
       - {x: -40, y: 20, shape: io}
-      - {x: 40, y: 0, shape: io}
+      - {x: 41.07143, y: 0, shape: io}
       snap_first: true
     vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
     tuning: 0
@@ -456,131 +486,10 @@ voice_parts:
     tuning: 0
     phoneme_expressions: []
     phoneme_overrides: []
-  - position: 3840
-    duration: 480
-    tone: 55
-    lyric: Lights
-    pitch:
-      data:
-      - {x: -40, y: -18, shape: io}
-      - {x: 80, y: 0, shape: io}
-      snap_first: false
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 106}
-    phoneme_overrides: []
-  - position: 4320
-    duration: 240
-    tone: 58
-    lyric: go
-    pitch:
-      data:
-      - {x: -40, y: -30, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 102}
-    - {index: 1, abbr: vol, value: 102}
-    - {index: 2, abbr: vol, value: 102}
-    phoneme_overrides: []
-  - position: 4560
-    duration: 480
-    tone: 55
-    lyric: out
-    pitch:
-      data:
-      - {x: -40, y: 30, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 106}
-    phoneme_overrides: []
-  - position: 5040
-    duration: 240
-    tone: 57
-    lyric: we're
-    pitch:
-      data:
-      - {x: -40, y: -20, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 102}
-    - {index: 1, abbr: vol, value: 102}
-    - {index: 2, abbr: vol, value: 102}
-    phoneme_overrides: []
-  - position: 5280
-    duration: 480
-    tone: 58
-    lyric: new
-    pitch:
-      data:
-      - {x: -40, y: -10, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 102}
-    - {index: 1, abbr: vol, value: 102}
-    - {index: 2, abbr: vol, value: 102}
-    phoneme_overrides: []
-  - position: 5760
-    duration: 240
-    tone: 60
-    lyric: a
-    pitch:
-      data:
-      - {x: -40, y: -20, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 102}
-    phoneme_overrides: []
-  - position: 6000
-    duration: 720
-    tone: 62
-    lyric: gain
-    pitch:
-      data:
-      - {x: -40, y: -20, shape: io}
-      - {x: 40, y: 0, shape: io}
-      - {x: 430, y: 0, shape: io}
-      - {x: 643, y: -22, shape: i}
-      snap_first: true
-    vibrato: {length: 50, period: 200, depth: 22, in: 30, out: 25, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 106}
-    - {index: 1, abbr: vol, value: 106}
-    - {index: 2, abbr: vol, value: 106}
-    phoneme_overrides: []
-  - position: 6720
-    duration: 480
-    tone: 62
-    lyric: +
-    pitch:
-      data:
-      - {x: -40, y: 0, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions: []
-    phoneme_overrides: []
   - position: 7680
     duration: 360
     tone: 62
-    lyric: re
+    lyric: rek
     pitch:
       data:
       - {x: -40, y: -18, shape: io}
@@ -594,7 +503,7 @@ voice_parts:
   - position: 8040
     duration: 360
     tone: 60
-    lyric: qui
+    lyric: wee
     pitch:
       data:
       - {x: -40, y: 20, shape: io}
@@ -624,128 +533,6 @@ voice_parts:
   - position: 8880
     duration: 480
     tone: 58
-    lyric: +
-    pitch:
-      data:
-      - {x: -40, y: 0, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions: []
-    phoneme_overrides: []
-  - position: 9600
-    duration: 240
-    tone: 58
-    lyric: Ev
-    pitch:
-      data:
-      - {x: -40, y: -15, shape: io}
-      - {x: 60, y: 0, shape: io}
-      snap_first: false
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 102}
-    phoneme_overrides: []
-  - position: 9840
-    duration: 240
-    tone: 58
-    lyric: ery
-    pitch:
-      data:
-      - {x: -40, y: 0, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 102}
-    - {index: 1, abbr: vol, value: 102}
-    - {index: 2, abbr: vol, value: 102}
-    - {index: 3, abbr: vol, value: 102}
-    phoneme_overrides: []
-  - position: 10080
-    duration: 480
-    tone: 60
-    lyric: end
-    pitch:
-      data:
-      - {x: -40, y: -20, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 106}
-    phoneme_overrides: []
-  - position: 10560
-    duration: 240
-    tone: 62
-    lyric: can
-    pitch:
-      data:
-      - {x: -40, y: -20, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 102}
-    - {index: 1, abbr: vol, value: 102}
-    - {index: 2, abbr: vol, value: 102}
-    phoneme_overrides: []
-  - position: 10800
-    duration: 480
-    tone: 62
-    lyric: play
-    pitch:
-      data:
-      - {x: -40, y: 0, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 106}
-    - {index: 1, abbr: vol, value: 106}
-    - {index: 2, abbr: vol, value: 106}
-    phoneme_overrides: []
-  - position: 11280
-    duration: 240
-    tone: 60
-    lyric: a
-    pitch:
-      data:
-      - {x: -40, y: 20, shape: io}
-      - {x: 40, y: 0, shape: io}
-      snap_first: true
-    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 102}
-    phoneme_overrides: []
-  - position: 11520
-    duration: 720
-    tone: 55
-    lyric: gain
-    pitch:
-      data:
-      - {x: -40, y: 50, shape: io}
-      - {x: 40, y: 0, shape: io}
-      - {x: 430, y: 0, shape: io}
-      - {x: 643, y: -20, shape: i}
-      snap_first: true
-    vibrato: {length: 50, period: 200, depth: 22, in: 30, out: 25, shift: 0, drift: 0, vol_link: 0}
-    tuning: 0
-    phoneme_expressions:
-    - {index: 0, abbr: vol, value: 106}
-    - {index: 1, abbr: vol, value: 106}
-    - {index: 2, abbr: vol, value: 106}
-    phoneme_overrides: []
-  - position: 12240
-    duration: 720
-    tone: 55
     lyric: +
     pitch:
       data:
@@ -1030,4 +817,251 @@ voice_parts:
     - 0
     abbr: dyn
   masked_curves: []
-wave_parts: []
+- duration: 13440
+  name: harm
+  comment: ""
+  track_no: 2
+  position: 0
+  notes:
+  - position: 3840
+    duration: 480
+    tone: 58
+    lyric: Lights
+    pitch:
+      data:
+      - {x: -40, y: 0, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 4320
+    duration: 240
+    tone: 62
+    lyric: go
+    pitch:
+      data:
+      - {x: -40, y: -40, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 4560
+    duration: 480
+    tone: 58
+    lyric: out
+    pitch:
+      data:
+      - {x: -40, y: 40, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 5040
+    duration: 240
+    tone: 60
+    lyric: we're
+    pitch:
+      data:
+      - {x: -40, y: -20, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 5280
+    duration: 480
+    tone: 62
+    lyric: new
+    pitch:
+      data:
+      - {x: -40, y: -20, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 5760
+    duration: 240
+    tone: 63
+    lyric: a
+    pitch:
+      data:
+      - {x: -40, y: -10, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 6000
+    duration: 720
+    tone: 65
+    lyric: gain
+    pitch:
+      data:
+      - {x: -40, y: -20, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 6720
+    duration: 480
+    tone: 65
+    lyric: +
+    pitch:
+      data:
+      - {x: -40, y: 0, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 9600
+    duration: 240
+    tone: 62
+    lyric: Ev
+    pitch:
+      data:
+      - {x: -40, y: 0, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 9840
+    duration: 240
+    tone: 62
+    lyric: ery
+    pitch:
+      data:
+      - {x: -40, y: 0, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 10080
+    duration: 480
+    tone: 63
+    lyric: end
+    pitch:
+      data:
+      - {x: -40, y: -10, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 10560
+    duration: 240
+    tone: 65
+    lyric: can
+    pitch:
+      data:
+      - {x: -40, y: -20, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 10800
+    duration: 480
+    tone: 65
+    lyric: play
+    pitch:
+      data:
+      - {x: -40, y: 0, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 11280
+    duration: 240
+    tone: 63
+    lyric: a
+    pitch:
+      data:
+      - {x: -40, y: 20, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 11520
+    duration: 720
+    tone: 58
+    lyric: gain
+    pitch:
+      data:
+      - {x: -40, y: 50, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  - position: 12240
+    duration: 720
+    tone: 58
+    lyric: +
+    pitch:
+      data:
+      - {x: -40, y: 0, shape: io}
+      - {x: 40, y: 0, shape: io}
+      snap_first: true
+    vibrato: {length: 0, period: 175, depth: 25, in: 10, out: 10, shift: 0, drift: 0, vol_link: 0}
+    tuning: 0
+    phoneme_expressions: []
+    phoneme_overrides: []
+  curves:
+  - xs:
+    - 3835
+    - 5280
+    - 6480
+    - 7200
+    - 9600
+    - 10800
+    - 12240
+    - 13000
+    - 13005
+    ys:
+    - 0
+    - 6
+    - 8
+    - 0
+    - 0
+    - 6
+    - 8
+    - 2
+    - 0
+    abbr: dyn
+  masked_curves: []
+wave_parts:
+- name: Greshz-CoolSnip.wav
+  comment: ""
+  track_no: 3
+  position: 0
+  relative_path: Greshz-CoolSnip.wav
+  file_duration_ms: 11998.9115
+  skip: 0
+  trim: 0
+  fadein: 0
+  fadeout: 0
