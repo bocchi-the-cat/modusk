@@ -8,7 +8,7 @@ func _ready():
 
 func _physics_process(_delta):
 	var input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = input * 300.0
+	velocity = input * 275.0
 	move_and_slide()
 
 	if input != Vector2.ZERO:
