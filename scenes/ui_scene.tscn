@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cpmpn6sm3qxtf" path="res://scripts/money.gd" id="1_jy7lt"]
 [ext_resource type="Script" uid="uid://dcmwt1mf7ugn5" path="res://scripts/day_counter.gd" id="4_lnhyo"]
 [ext_resource type="Texture2D" uid="uid://dv8l2idydvyd4" path="res://assets/oakwood/tilemap_plants.png" id="5_8ysb5"]
+[ext_resource type="Script" uid="uid://c8vbsawxy5v28" path="res://scripts/uishit/level_counter.gd" id="5_mc5pi"]
 [ext_resource type="Script" uid="uid://dygs7x8k0l6ui" path="res://scripts/uishit/carrot_label.gd" id="6_7onhe"]
 [ext_resource type="Script" uid="uid://cedml2onvvktx" path="res://scripts/uishit/corn_label.gd" id="7_5pd8h"]
 [ext_resource type="Script" uid="uid://87j4dw2x2rgi" path="res://scripts/uishit/tomato_label.gd" id="8_w7dny"]
@@ -89,19 +90,38 @@ text = "420"
 horizontal_alignment = 2
 script = ExtResource("4_lnhyo")
 
-[node name="layer_seeds" type="CanvasLayer" parent="." unique_id=1999776123]
-
-[node name="selected_seed" type="ColorRect" parent="layer_seeds" unique_id=767943152]
+[node name="level" type="ColorRect" parent="." unique_id=672598604]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.0030864198
+anchor_bottom = 0.0030864198
 offset_top = 115.0
 offset_right = 121.0
 offset_bottom = 155.0
+color = Color(0.047058824, 0.05882353, 0.15294118, 0.57254905)
+metadata/_edit_use_anchors_ = true
+
+[node name="level_counter" type="Label" parent="level" unique_id=2116289301]
+layout_mode = 0
+offset_right = 118.0
+offset_bottom = 38.0
+script = ExtResource("5_mc5pi")
+
+[node name="layer_seeds" type="CanvasLayer" parent="." unique_id=1999776123]
+
+[node name="selected_seed" type="ColorRect" parent="layer_seeds" unique_id=767943152]
+offset_top = 160.0
+offset_right = 121.0
+offset_bottom = 200.0
 color = Color(0.07058824, 0.07058824, 0.07058824, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="carrot" type="TextureRect" parent="layer_seeds" unique_id=228097989]
-offset_top = 116.0
+offset_top = 161.0
 offset_right = 40.0
-offset_bottom = 156.0
+offset_bottom = 201.0
 texture = SubResource("AtlasTexture_uymlc")
+metadata/_edit_use_anchors_ = true
 
 [node name="carrot_label" type="Label" parent="layer_seeds/carrot" unique_id=1337539689]
 layout_mode = 0
@@ -113,12 +133,14 @@ theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 37
 text = "67"
 script = ExtResource("6_7onhe")
+metadata/_edit_use_anchors_ = true
 
 [node name="corn" type="TextureRect" parent="layer_seeds" unique_id=1580973705]
-offset_top = 156.0
+offset_top = 201.0
 offset_right = 40.0
-offset_bottom = 196.0
+offset_bottom = 241.0
 texture = SubResource("AtlasTexture_7onhe")
+metadata/_edit_use_anchors_ = true
 
 [node name="corn_label" type="Label" parent="layer_seeds/corn" unique_id=15398534]
 layout_mode = 0
@@ -130,12 +152,14 @@ theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 37
 text = "67"
 script = ExtResource("7_5pd8h")
+metadata/_edit_use_anchors_ = true
 
 [node name="tomato" type="TextureRect" parent="layer_seeds" unique_id=2025079981]
-offset_top = 196.0
+offset_top = 241.0
 offset_right = 40.0
-offset_bottom = 236.0
+offset_bottom = 281.0
 texture = SubResource("AtlasTexture_8ysb5")
+metadata/_edit_use_anchors_ = true
 
 [node name="tomato_label" type="Label" parent="layer_seeds/tomato" unique_id=1115691358]
 layout_mode = 0
@@ -147,12 +171,14 @@ theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 37
 text = "67"
 script = ExtResource("8_w7dny")
+metadata/_edit_use_anchors_ = true
 
 [node name="karfiol" type="TextureRect" parent="layer_seeds" unique_id=660340426]
-offset_top = 236.0
+offset_top = 281.0
 offset_right = 40.0
-offset_bottom = 276.0
+offset_bottom = 321.0
 texture = SubResource("AtlasTexture_lnhyo")
+metadata/_edit_use_anchors_ = true
 
 [node name="karfiol_label" type="Label" parent="layer_seeds/karfiol" unique_id=1079588241]
 layout_mode = 0
@@ -164,12 +190,14 @@ theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 37
 text = "67"
 script = ExtResource("9_mc5pi")
+metadata/_edit_use_anchors_ = true
 
 [node name="wheat" type="TextureRect" parent="layer_seeds" unique_id=679422338]
-offset_top = 275.0
+offset_top = 320.0
 offset_right = 40.0
-offset_bottom = 315.0
+offset_bottom = 360.0
 texture = SubResource("AtlasTexture_rrc76")
+metadata/_edit_use_anchors_ = true
 
 [node name="wheat_label" type="Label" parent="layer_seeds/wheat" unique_id=1604542252]
 layout_mode = 0
@@ -181,6 +209,7 @@ theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 37
 text = "67"
 script = ExtResource("10_sxseo")
+metadata/_edit_use_anchors_ = true
 
 [node name="holding" type="CanvasLayer" parent="." unique_id=650499838]
 
@@ -189,6 +218,7 @@ offset_top = 571.0
 offset_right = 230.0
 offset_bottom = 646.0
 color = Color(0.07058824, 0.07058824, 0.07058824, 0.6509804)
+metadata/_edit_use_anchors_ = true
 
 [node name="carrot" type="TextureRect" parent="holding" unique_id=471527046]
 offset_left = 12.0

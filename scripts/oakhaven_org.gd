@@ -111,7 +111,7 @@ func _input(event: InputEvent) -> void:
 		Globals.levelprogress += 1 # more progress
 		if Globals.levelprogress >= 20:
 			Globals.level = 3
-		if Globals.levelprogress >= 10:
+		elif Globals.levelprogress >= 10:
 			Globals.level = 2
 			
 

@@ -9,14 +9,16 @@ func _process(_delta: float) -> void: # shouldve learnt how to use signals smh
 		$day_counter.show()
 		$money.show()
 		$layer_seeds.show()
+		$holding.show()
 		
 		
 	elif Globals.farmingtools == false: 
 		$day_counter.hide()
 		$money.hide()
 		$layer_seeds.hide()
+		$holding.hide()
 		
-		
+	
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_down", false) and Globals.selectedseed < 4:
