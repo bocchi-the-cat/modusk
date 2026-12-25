@@ -1,5 +1,6 @@
 TODO:
 Intro video
 kat sprite
+apply transitions
 minigame to get seeds
 	rythm game blue side

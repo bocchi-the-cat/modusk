@@ -123,9 +123,34 @@ func wait_for_continue() -> void:
 		
 
 
+func trans_intro():
+	var rect = ColorRect.new()
+	rect.color = Color.BLACK
+	rect.size.y = get_viewport().get_visible_rect().size.y
+	rect.position.x = get_viewport().get_visible_rect().size.x
+	get_tree().root.add_child(rect)
+
+	var tween = create_tween()
+	tween.tween_property(rect, "size:x", get_viewport().get_visible_rect().size.x, 0.3)
+	tween.parallel().tween_property(rect, "position:x", 0.0, 0.3)
+	await tween.finished
 
 
+func trans_outro():
+	var layer = CanvasLayer.new()
+	layer.layer = 100
+	get_tree().root.add_child(layer)
 
+	var rect = ColorRect.new()
+	rect.color = Color.BLACK
+	rect.size = get_viewport().get_visible_rect().size
+	layer.add_child(rect)
+
+	var tween = create_tween()
+	tween.tween_property(rect, "size:x", 0.0, 0.3)
+	await tween.finished
+
+	layer.queue_free()
 
 
 
