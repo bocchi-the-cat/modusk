@@ -57,15 +57,15 @@ func _process(_delta: float) -> void:
 		
 		
 	text = str(Globals.holding[1]) # sets the rarity text
-	if Globals.holding[1] == "common":
+	if Globals.holding[1] == "COMMON":
 		add_theme_color_override("font_color", Color.html("#F2F2F2"))
-	if Globals.holding[1] == "uncommon":
+	if Globals.holding[1] == "UNCOMMON":
 		add_theme_color_override("font_color", Color.html("#A8E6CF"))
-	if Globals.holding[1] == "rare":
+	if Globals.holding[1] == "RARE":
 		add_theme_color_override("font_color", Color.html("#A8E6CF"))
-	if Globals.holding[1] == "epic":
+	if Globals.holding[1] == "EPIC":
 		add_theme_color_override("font_color", Color.html("#BDB2FF"))
-	if Globals.holding[1] == "legendary":
+	if Globals.holding[1] == "LEGENDARY":
 		add_theme_color_override("font_color", Color.html("#ffc900"))
 	
 	

@@ -30,9 +30,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_select"):
 		if Globals.farmingtools == false: # since player starts w 3 caarrot seeds we dont allow planting
 			return
-		if Globals.cansell == true: # check fif player is in sell area
-			if Globals.holding[0] == -1: #check if nothing is being held
-				return
+		if Globals.cansell == true and Globals.holding[0] != -1: # check fif player is in sell area and is holding a plant
 			if Globals.holding[0] == 0: #item check
 				price = 10 # carrot
 			elif Globals.holding[0] == 1:
@@ -53,26 +51,26 @@ func _input(event: InputEvent) -> void:
 			# rarity check
 			if Globals.holding[1] == "COMMON":
 				price = price*1
-				Globals.money += price
+				Globals.money += int(price)
 			elif Globals.holding[1] == "UNCOMMON":
 				price = price*1.5
-				Globals.money += price
+				Globals.money += int(price)
 			elif Globals.holding[1] == "RARE":
 				price = price*2.5
-				Globals.money += price
+				Globals.money += int(price)
 			elif Globals.holding[1] == "EPIC":
 				price = price*5
-				Globals.money += price
+				Globals.money += int(price)
 			elif Globals.holding[1] == "LEGENDARY":
 				price = price*12
-				Globals.money += price
+				Globals.money += int(price)
 			else:
 				print("error eval rarity sell")
 				print(Globals.holding)
 				print(price)
 				return
 			Globals.holding[0] = -1 #resets inventory
-			Globals.holding[0] = "rarity"
+			Globals.holding[1] = "rarity"
 			return
 		
 		var cell = $level1.local_to_map($level1.to_local($player.global_position))
