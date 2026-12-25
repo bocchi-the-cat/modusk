@@ -81,10 +81,10 @@ func _on_chest_farmingtools_trigger_body_entered(_body: Node2D) -> void:
 ## OUTSIDE
 
 
-func _on_sell_a_area_body_entered(body: Node2D) -> void:
+func _on_sell_a_area_body_entered(_body: Node2D) -> void:
 	Globals.cansell = true
 
-func _on_sell_a_area_body_exited(body: Node2D) -> void:
+func _on_sell_a_area_body_exited(_body: Node2D) -> void:
 	Globals.cansell = false
 
 

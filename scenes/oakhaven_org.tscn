@@ -1283,7 +1283,6 @@ scale = Vector2(0.99999964, 0.99999964)
 shape = SubResource("RectangleShape2D_204wl")
 
 [node name="rain_scene" parent="." unique_id=1038252582 instance=ExtResource("4_snlfn")]
-visible = false
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=2003061752]
 position = Vector2(942, 221.00002)
