@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://4344eq55q0jc" path="res://scripts/org_inside.gd" id="1_b3ynj"]
 [ext_resource type="Texture2D" uid="uid://d4cm5xxfkvqkl" path="res://assets/org/atlas_16x.png" id="2_5cwy5"]
 [ext_resource type="Texture2D" uid="uid://d3vgpne5qep1j" path="res://assets/oakwood/tilemap_oak.png" id="2_lfpw8"]
+[ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="3_wmqve"]
 [ext_resource type="Script" uid="uid://2u38cy2dcidd" path="res://scripts/player.gd" id="4_46k1h"]
 [ext_resource type="Texture2D" uid="uid://xjjugokhyo4o" path="res://assets/characters/aether/aether_spritesheet.png" id="5_wkk5p"]
 [ext_resource type="PackedScene" uid="uid://b42a3qal24qy1" path="res://scenes/some_time_later_scene.tscn" id="6_wkk5p"]
@@ -1112,6 +1113,8 @@ color = Color(0.67068917, 0.6706896, 0.6706893, 1)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1077854190]
 
 [node name="ui_scene" parent="CanvasLayer" unique_id=1520158015 instance=ExtResource("1_5cwy5")]
+
+[node name="aether_dialogue_box" parent="CanvasLayer" unique_id=73667152 instance=ExtResource("3_wmqve")]
 
 [node name="ground" type="TileMapLayer" parent="." unique_id=1845463044]
 scale = Vector2(3.5, 3.5)

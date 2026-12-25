@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d181sa6djur1f" path="res://scenes/ui_scene.tscn" id="1_lkod3"]
 [ext_resource type="Script" uid="uid://cfjpdbwph8sgt" path="res://scripts/oakhaven_org.gd" id="1_xf1d1"]
 [ext_resource type="Texture2D" uid="uid://d3vgpne5qep1j" path="res://assets/oakwood/tilemap_oak.png" id="2_6atj5"]
+[ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="2_ifrq6"]
 [ext_resource type="Texture2D" uid="uid://d4cm5xxfkvqkl" path="res://assets/org/atlas_16x.png" id="4_51s8c"]
 [ext_resource type="Texture2D" uid="uid://dv8l2idydvyd4" path="res://assets/oakwood/tilemap_plants.png" id="4_kptn8"]
 [ext_resource type="PackedScene" uid="uid://dhkfk2tl0hk3q" path="res://scenes/rain_scene.tscn" id="4_snlfn"]
@@ -1089,7 +1090,7 @@ sources/0 = SubResource("TileSetAtlasSource_eyxli")
 size = Vector2(50.85711, 30.571447)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_14a7q"]
-size = Vector2(17.470398, 31.325302)
+size = Vector2(17.470398, 28.915678)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kptn8"]
 atlas = ExtResource("6_14a7q")
@@ -1221,10 +1222,15 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7y3yr"]
 size = Vector2(57, 26)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7cf4t"]
+size = Vector2(119, 181)
+
 [node name="oakhaven_org" type="Node2D" unique_id=228455827]
 script = ExtResource("1_xf1d1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1917612603]
+
+[node name="aether_dialogue_box" parent="CanvasLayer" unique_id=73667152 instance=ExtResource("2_ifrq6")]
 
 [node name="ui_scene" parent="CanvasLayer" unique_id=1520158015 instance=ExtResource("1_lkod3")]
 
@@ -1285,14 +1291,14 @@ shape = SubResource("RectangleShape2D_204wl")
 [node name="rain_scene" parent="." unique_id=1038252582 instance=ExtResource("4_snlfn")]
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=2003061752]
-position = Vector2(942, 221.00002)
+position = Vector2(931, 191)
 scale = Vector2(3.5, 3.5)
 motion_mode = 1
 script = ExtResource("5_cmsjr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1433148878]
-position = Vector2(0, 5.313)
-scale = Vector2(0.785, 0.415)
+position = Vector2(-0.28570557, 10.85714)
+scale = Vector2(0.785, 0.4149999)
 shape = SubResource("RectangleShape2D_14a7q")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=169994674]
@@ -1304,6 +1310,12 @@ animation = &"walking_up"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="door_trigger" unique_id=1072534847]
 position = Vector2(476.5, 187)
 shape = SubResource("RectangleShape2D_7y3yr")
+
+[node name="bar_trigger" type="Area2D" parent="." unique_id=484888993]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bar_trigger" unique_id=1491994158]
+position = Vector2(62.5, 341)
+shape = SubResource("RectangleShape2D_7cf4t")
 
 [connection signal="body_entered" from="trees/sell a area" to="player" method="_on_sell_a_area_body_entered"]
 [connection signal="body_exited" from="trees/sell a area" to="player" method="_on_sell_a_area_body_exited"]

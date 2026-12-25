@@ -1,5 +1,6 @@
 extends Node
 
+var tutorial: bool = true
 
 var money: int = 0
 var textbox: String = ""

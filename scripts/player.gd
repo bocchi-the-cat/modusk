@@ -40,6 +40,19 @@ func _physics_process(_delta):
 func _on_door_trigger_body_entered_TO_OUTSIDE(body: Node2D) -> void: #exits the orphanage
 	if body != self:
 		return
+	if Globals.tutorial == true and Globals.day == 0: #if player tries to exit b4 sleeping first
+		get_parent().get_node("CanvasLayer/aether_dialogue_box").show()
+		Globals.textbox = "Im tired, i need to sleep"
+		await Globals.wait_for_continue()
+		get_parent().get_node("CanvasLayer/aether_dialogue_box").hide()
+		
+	if Globals.tutorial == true and Globals.day == 1 and Globals.farmingtools == false: # if player tries to exit without obtaining farmingtools first
+		get_parent().get_node("CanvasLayer/aether_dialogue_box").show()
+		Globals.textbox = "I have to investigate the strange chest first"
+		await Globals.wait_for_continue()
+		get_parent().get_node("CanvasLayer/aether_dialogue_box").hide()
+		
+				
 	if Globals.farmingtools == true:
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/oakhaven_org.tscn")
 		#player will spawn at spawn location, i dont know how to fix it if i dont wanna use a shitton of variable + i ahve better things to do
@@ -49,7 +62,7 @@ func _on_door_trigger_body_entered_TO_OUTSIDE(body: Node2D) -> void: #exits the 
 
 
 
-func _on_bed_trigger_body_entered(_body: Node2D) -> void: # shitcode, dont ever touch again
+func _on_bed_trigger_body_entered(_body: Node2D) -> void: # shitcode, makes the player sleep
 	if _body != self:
 		return
 	if not has_node("../some_time_later_scene/CanvasLayer") or not get_parent().has_node("CanvasModulate"):
@@ -67,11 +80,17 @@ func _on_bed_trigger_body_entered(_body: Node2D) -> void: # shitcode, dont ever 
 
 
 
-func _on_chest_farmingtools_trigger_body_entered(_body: Node2D) -> void:
+func _on_chest_farmingtools_trigger_body_entered(_body: Node2D) -> void: #when player touches the chest
 	if _body != self:
 		return
 	if Globals.day == 1 and Globals.farmingtools == false:
 		Globals.farmingtools = true
+		get_parent().get_node("CanvasLayer/aether_dialogue_box").show()
+		Globals.textbox = "These are planting tools we used to play with back then!"
+		await Globals.wait_for_continue()
+		Globals.textbox = "Hmmm. I could make money off of this and get more money!"
+		await Globals.wait_for_continue()
+		get_parent().get_node("CanvasLayer/aether_dialogue_box").hide()
 		get_parent().get_node("chest").hide()
 
 

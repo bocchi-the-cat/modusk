@@ -4,11 +4,25 @@ var price: float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$level3.visible = false
-	$level2.visible = false
-
+	$CanvasLayer/aether_dialogue_box.hide()
+	if Globals.tutorial == true and Globals.day == 0:
+		$CanvasLayer/aether_dialogue_box.show()
+		Globals.textbox = "I haven't been here in ages!"
+		await Globals.wait_for_continue()
+		
+		Globals.textbox = "Well it's been a long time but its raining i should go inside."
+		await Globals.wait_for_continue()
+		$CanvasLayer/aether_dialogue_box.hide()
 
 func _process(_delta: float) -> void:
+	if Globals.tutorial == true and Globals.day == 1 and Globals.seeds[0] == 0:
+		$CanvasLayer/aether_dialogue_box.show()
+		Globals.textbox = "I don't think there are more seeds..."
+		await Globals.wait_for_continue()
+		Globals.textbox = "Althooo the bar we used to have Kofola at might be still be open, Oakwood is a farming village after all"
+		await Globals.wait_for_continue()
+		$CanvasLayer/aether_dialogue_box.hide()
+	
 	if Globals.level == 2:
 		$level1.show()
 		$level2.show()
