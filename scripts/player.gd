@@ -113,4 +113,6 @@ func _on_door_trigger_body_entered_TO_ORG(body: Node2D) -> void: #enters the orp
 
 
 func _on_bar_trigger_body_entered(body: Node2D) -> void: # trigger to the bar
+	if body != self:
+		return
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/bar.tscn")
