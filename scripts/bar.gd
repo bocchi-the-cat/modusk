@@ -8,11 +8,15 @@ func _ready() -> void:
 	$canvas/aether_dialogue_box.hide()
 	$canvas/alcohols.show()
 	$canvas/tabletop.show()
+	$canvas/left_arrow.show()
+	$canvas/right_arrow.show()
 	if Globals.firsttime == true: # intro dialogue
 		$canvas/alcohols.hide() 
 		$canvas/tabletop.hide() #shows intro instead
 		$canvas/alcohols_intro.show()
 		$canvas/tabletop_intro.show()
+		$canvas/left_arrow.hide()
+		$canvas/right_arrow.hide()
 		
 		$canvas/kat_dialogue_box.show()
 		await kat("Hmmm... You look too familiar to just be lost in this small town.")

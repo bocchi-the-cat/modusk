@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="4_2j1ym"]
 [ext_resource type="PackedScene" uid="uid://dclm8gx65h1xq" path="res://scenes/kat_dialogue_box.tscn" id="4_efgdo"]
 [ext_resource type="Texture2D" uid="uid://c3y341i3wpapc" path="res://assets/bar/tabletop_intro.png" id="5_l1w72"]
+[ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="8_l1w72"]
 
 [node name="bar" type="Node2D" unique_id=901119766]
 script = ExtResource("1_qdsxc")
@@ -17,8 +18,6 @@ script = ExtResource("1_qdsxc")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 160.0
-offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_bwlfd")
@@ -27,8 +26,7 @@ texture = ExtResource("1_bwlfd")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 160.0
-offset_bottom = 90.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_7r073")
@@ -37,8 +35,7 @@ texture = ExtResource("3_7r073")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 160.0
-offset_bottom = 90.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_x848m")
@@ -47,8 +44,7 @@ texture = ExtResource("2_x848m")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 160.0
-offset_bottom = 90.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_l1w72")
@@ -56,3 +52,33 @@ texture = ExtResource("5_l1w72")
 [node name="aether_dialogue_box" parent="canvas" unique_id=73667152 instance=ExtResource("4_2j1ym")]
 
 [node name="kat_dialogue_box" parent="canvas" unique_id=889035016 instance=ExtResource("4_efgdo")]
+
+[node name="left_arrow" type="Label" parent="canvas" unique_id=1041713657]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -123.5
+offset_right = 378.0
+offset_bottom = 123.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_l1w72")
+theme_override_font_sizes/font_size = 145
+text = "<"
+vertical_alignment = 1
+
+[node name="right_arrow" type="Label" parent="canvas" unique_id=290769794]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -378.0
+offset_top = -123.5
+offset_bottom = 123.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_l1w72")
+theme_override_font_sizes/font_size = 145
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
