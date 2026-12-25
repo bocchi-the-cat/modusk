@@ -15,6 +15,11 @@ var cansell: bool = false #area detector in oakhaven
 var holding = [-1, "rarity"]
 var selectedseed: int = 0 
 
+## bar
+var firsttime: bool = true
+var firsttimered: bool = true # red RIGHT side
+var firsttimeblue: bool = true # blue LEFT side
+
 # -1 empty
 # 0 carrot
 # 1 corn

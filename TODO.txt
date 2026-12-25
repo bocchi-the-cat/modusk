@@ -1,4 +1,5 @@
 TODO:
 Intro video
-Obtaining seeds + minigame
-mixing?
+kat sprite
+minigame to get seeds
+	rythm game blue side

@@ -56,9 +56,6 @@ func _on_door_trigger_body_entered_TO_OUTSIDE(body: Node2D) -> void: #exits the 
 	if Globals.farmingtools == true:
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/oakhaven_org.tscn")
 		#player will spawn at spawn location, i dont know how to fix it if i dont wanna use a shitton of variable + i ahve better things to do
-	# line above written by AI.
-	# i have no idea how i was supposed to figure out to use call_deferrred instead of just change scene
-
 
 
 
@@ -113,3 +110,7 @@ func _on_door_trigger_body_entered_TO_ORG(body: Node2D) -> void: #enters the orp
 	if body != self:
 		return
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/org_inside.tscn")
+
+
+func _on_bar_trigger_body_entered(body: Node2D) -> void: # trigger to the bar
+	get_tree().call_deferred("change_scene_to_file", "res://scenes/bar.tscn")

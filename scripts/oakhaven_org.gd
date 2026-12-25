@@ -16,6 +16,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Globals.tutorial == true and Globals.day == 1 and Globals.seeds[0] == 0:
+		Globals.tutorial = false
 		$CanvasLayer/aether_dialogue_box.show()
 		Globals.textbox = "I don't think there are more seeds..."
 		await Globals.wait_for_continue()

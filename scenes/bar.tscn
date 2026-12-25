@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://btwsvicd1xpn8"]
+
+[ext_resource type="Texture2D" uid="uid://b5h8ra2dq7p84" path="res://assets/bar/alcohols.png" id="1_bwlfd"]
+[ext_resource type="Script" uid="uid://ywxjjd6018sw" path="res://scripts/bar.gd" id="1_qdsxc"]
+[ext_resource type="Texture2D" uid="uid://dmtalr2hn23h6" path="res://assets/bar/tabletop.png" id="2_x848m"]
+[ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="4_2j1ym"]
+[ext_resource type="PackedScene" uid="uid://dclm8gx65h1xq" path="res://scenes/kat_dialogue_box.tscn" id="4_efgdo"]
+
+[node name="bar" type="Node2D" unique_id=901119766]
+script = ExtResource("1_qdsxc")
+
+[node name="canvas" type="CanvasLayer" parent="." unique_id=483268780]
+
+[node name="alcohols" type="TextureRect" parent="canvas" unique_id=891416071]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bwlfd")
+
+[node name="tabletop" type="TextureRect" parent="canvas" unique_id=475247776]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_x848m")
+
+[node name="aether_dialogue_box" parent="canvas" unique_id=73667152 instance=ExtResource("4_2j1ym")]
+
+[node name="kat_dialogue_box" parent="canvas" unique_id=889035016 instance=ExtResource("4_efgdo")]
