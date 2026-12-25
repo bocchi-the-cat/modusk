@@ -53,6 +53,12 @@ func _input(event: InputEvent) -> void:
 		else:
 			return
 		Globals.seeds[Globals.selectedseed] -= 1
+		Globals.levelprogress += 1 # more progress
+		if Globals.levelprogress >= 20:
+			Globals.level = 3
+		if Globals.levelprogress >= 10:
+			Globals.level = 2
+			
 
 
 #this code is skidded im sorry

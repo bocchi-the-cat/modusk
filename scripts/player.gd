@@ -32,10 +32,7 @@ func _physics_process(_delta):
 
 
 
-func _on_door_trigger_body_entered_TO_ORG(body: Node2D) -> void: #enters the orphanage
-	if body != self:
-		return
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/org_inside.tscn")
+## INSIDE
 
 
 
@@ -76,3 +73,24 @@ func _on_chest_farmingtools_trigger_body_entered(_body: Node2D) -> void:
 	if Globals.day == 1 and Globals.farmingtools == false:
 		Globals.farmingtools = true
 		get_parent().get_node("chest").hide()
+
+
+
+
+
+## OUTSIDE
+
+
+func _on_sell_a_area_body_entered(body: Node2D) -> void:
+	Globals.cansell = true
+
+func _on_sell_a_area_body_exited(body: Node2D) -> void:
+	Globals.cansell = false
+
+
+
+
+func _on_door_trigger_body_entered_TO_ORG(body: Node2D) -> void: #enters the orphanage
+	if body != self:
+		return
+	get_tree().call_deferred("change_scene_to_file", "res://scenes/org_inside.tscn")

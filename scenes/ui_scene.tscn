@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://87j4dw2x2rgi" path="res://scripts/uishit/tomato_label.gd" id="8_w7dny"]
 [ext_resource type="Script" uid="uid://dx001wad7tsg5" path="res://scripts/uishit/karfiol_label.gd" id="9_mc5pi"]
 [ext_resource type="Script" uid="uid://04hwf1xxeodh" path="res://scripts/uishit/wheat_label.gd" id="10_sxseo"]
+[ext_resource type="Script" uid="uid://demnc6a8fl7rm" path="res://scripts/uishit/rarity.gd" id="11_w7dny"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vk0nk"]
 bg_color = Color(0, 0, 0, 0.8156863)
@@ -33,6 +34,22 @@ atlas = ExtResource("5_8ysb5")
 region = Rect2(64, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rrc76"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mc5pi"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxseo"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fffow"]
+atlas = ExtResource("5_8ysb5")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqedy"]
 atlas = ExtResource("5_8ysb5")
 region = Rect2(64, 64, 16, 16)
 
@@ -164,3 +181,52 @@ theme_override_fonts/font = ExtResource("1_femh2")
 theme_override_font_sizes/font_size = 37
 text = "67"
 script = ExtResource("10_sxseo")
+
+[node name="holding" type="CanvasLayer" parent="." unique_id=650499838]
+
+[node name="carrot" type="TextureRect" parent="holding" unique_id=471527046]
+offset_left = 12.0
+offset_top = 583.0
+offset_right = 67.0
+offset_bottom = 638.0
+texture = SubResource("AtlasTexture_uymlc")
+
+[node name="corn" type="TextureRect" parent="holding" unique_id=1669003845]
+offset_left = 12.0
+offset_top = 583.0
+offset_right = 67.0
+offset_bottom = 638.0
+texture = SubResource("AtlasTexture_mc5pi")
+
+[node name="tomato" type="TextureRect" parent="holding" unique_id=143524225]
+offset_left = 12.0
+offset_top = 583.0
+offset_right = 67.0
+offset_bottom = 638.0
+texture = SubResource("AtlasTexture_sxseo")
+
+[node name="karfiol" type="TextureRect" parent="holding" unique_id=1734292769]
+offset_left = 12.0
+offset_top = 583.0
+offset_right = 67.0
+offset_bottom = 638.0
+texture = SubResource("AtlasTexture_fffow")
+
+[node name="wheat" type="TextureRect" parent="holding" unique_id=2007679385]
+offset_left = 12.0
+offset_top = 583.0
+offset_right = 67.0
+offset_bottom = 638.0
+texture = SubResource("AtlasTexture_fqedy")
+
+[node name="rarity" type="Label" parent="holding" unique_id=989435877]
+offset_left = 77.0
+offset_top = 585.0
+offset_right = 227.0
+offset_bottom = 630.0
+theme_override_fonts/font = ExtResource("1_femh2")
+theme_override_font_sizes/font_size = 24
+text = "ERRRRRROR"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_w7dny")

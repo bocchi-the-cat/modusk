@@ -5,7 +5,11 @@ var money: int = 0
 var textbox: String = ""
 var day: int = 0
 var farmingtools: bool = false
+
 var level: int = 1
+var levelprogress: int = 0
+var cansell: bool = false #area detector in oakhaven
+var holding = [-1, "rarity"]
 var selectedseed: int = 0 
 
 # -1 empty
