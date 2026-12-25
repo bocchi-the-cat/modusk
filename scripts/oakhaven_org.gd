@@ -29,29 +29,40 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_select"):
 		if Globals.farmingtools == false: # since player starts w 3 caarrot seeds we dont allow planting
 			return
-		if Globals.seeds[Globals.selectedseed] <= 0: #if seeds are more than 0
-			return
 		var cell = $level1.local_to_map($level1.to_local($player.global_position))
 		var row = cell.y - 5
 		if row < 0 or row > 5:
 			return
+		var plants = Globals.l1p
+		var growth = Globals.l1g
 		if cell.x == 19:   #lvl 1
-			if $level1.visible == false or Globals.l1p[row] != -1:
+			plants = Globals.l1p
+			growth = Globals.l1g
+			if $level1.visible == false:
 				return
-			Globals.l1p[row] = Globals.selectedseed
-			Globals.l1g[row] = 0
 		elif cell.x == 18: # lvl2
-			if $level2.visible == false or Globals.l2p[row] != -1:
+			plants = Globals.l2p
+			growth = Globals.l2g
+			if $level2.visible == false:
 				return
-			Globals.l2p[row] = Globals.selectedseed
-			Globals.l2g[row] = 0
 		elif cell.x == 17: #lvl 3
-			if $level3.visible == false or Globals.l3p[row] != -1:
+			plants = Globals.l3p
+			growth = Globals.l3g
+			if $level3.visible == false:
 				return
-			Globals.l3p[row] = Globals.selectedseed
-			Globals.l3g[row] = 0
 		else:
 			return
+		if plants[row] != -1: # already planted, try to pick it up
+			if growth[row] >= 5 and Globals.holding[0] == -1: # fully grown and not holding anything
+				Globals.holding[0] = plants[row]
+				Globals.holding[1] = Globals.roll_verity()
+				plants[row] = -1
+				growth[row] = 0
+			return
+		if Globals.seeds[Globals.selectedseed] <= 0: #if seeds are more than 0
+			return
+		plants[row] = Globals.selectedseed
+		growth[row] = 0
 		Globals.seeds[Globals.selectedseed] -= 1
 		Globals.levelprogress += 1 # more progress
 		if Globals.levelprogress >= 20:

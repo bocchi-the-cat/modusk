@@ -79,15 +79,15 @@ func advance_day() -> void: # turbo shit code
 func roll_verity() -> String:
 	var roll = randi_range(1, 100)
 	if roll <= 50:
-		return "common" # 50%
+		return "COMMON" # 50%
 	elif roll <= 75:
-		return "uncommon" # 25%
+		return "UNCOMMON" # 25%
 	elif roll <= 90:
-		return "rare" # 15%
+		return "RARE" # 15%
 	elif roll <= 98:
-		return "epic" # 8%
+		return "EPIC" # 8%
 	else:
-		return "legendary" # 2%
+		return "LEGENDARY" # 2%
 
 func wait(time: Variant) -> void:
 	var seconds: float
