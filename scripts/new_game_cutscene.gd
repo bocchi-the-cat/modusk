@@ -4,6 +4,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Globals.trans_outro()
 	$some_time_later_scene/CanvasLayer/press_to_continue.hide() #hide individually to trigger a bit later
 	$some_time_later_scene/CanvasLayer.hide()
 	$CanvasLayer/ui_scene/money.show()
@@ -63,8 +64,7 @@ func _ready() -> void:
 	await Globals.wait("1s")
 	$some_time_later_scene/CanvasLayer/press_to_continue.show()
 	await Globals.wait_for_continue()
-	
-	
+	await Globals.trans_intro()
 	get_tree().change_scene_to_file("res://scenes/oakhaven_org.tscn")
 
 

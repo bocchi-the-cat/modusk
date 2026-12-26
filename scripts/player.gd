@@ -54,6 +54,7 @@ func _on_door_trigger_body_entered_TO_OUTSIDE(body: Node2D) -> void: #exits the 
 		
 				
 	if Globals.farmingtools == true:
+		await Globals.trans_intro()
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/oakhaven_org.tscn")
 		#player will spawn at spawn location, i dont know how to fix it if i dont wanna use a shitton of variable + i ahve better things to do
 
@@ -109,6 +110,7 @@ func _on_sell_a_area_body_exited(_body: Node2D) -> void:
 func _on_door_trigger_body_entered_TO_ORG(body: Node2D) -> void: #enters the orphanage
 	if body != self:
 		return
+	await Globals.trans_intro()
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/org_inside.tscn")
 
 

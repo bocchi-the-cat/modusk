@@ -21,6 +21,8 @@ var firsttimered: bool = true # red RIGHT side
 var firsttimeblue: bool = true # blue LEFT side
 var bluetutorial: bool = false 
 var bluediff: int = 0 
+var bluespeed: int = 0
+var bluespeedselected: bool = false
 #0 none
 #1 easy
 #2 normal
@@ -129,6 +131,9 @@ func wait_for_continue() -> void:
 		
 
 
+
+
+
 func trans_intro():
 	var rect = ColorRect.new()
 	rect.color = Color.BLACK
@@ -145,12 +150,14 @@ func trans_intro():
 func trans_outro():
 	var layer = CanvasLayer.new()
 	layer.layer = 100
-	get_tree().root.add_child(layer)
+	get_tree().root.add_child.call_deferred(layer)
 
 	var rect = ColorRect.new()
 	rect.color = Color.BLACK
 	rect.size = get_viewport().get_visible_rect().size
 	layer.add_child(rect)
+
+	await Globals.wait("100ms")
 
 	var tween = create_tween()
 	tween.tween_property(rect, "size:x", 0.0, 0.3)

@@ -1,13 +1,13 @@
 extends Control
 
 func _ready() -> void:
+	Globals.trans_outro()
 	$aether_dialogue_box.hide()
 	$kat_dialogue_box.hide()
 	$tutorial_border.hide()
 	$diff_easy.hide()
 	$diff_normal.hide()
 	$diff_hard.hide()
-	Globals.trans_outro()
 	if Globals.firsttimeblue == true:
 		await kat("It seems that you are confused. Am i right or am I right?")
 		await aether("...")
@@ -40,15 +40,16 @@ func _input(event):
 	if event.is_action_pressed("ui_left"): #sets to easy
 		if Globals.firsttimeblue == false and Globals.bluetutorial == false and Globals.bluediff == 0:
 			Globals.bluediff = 1
-		elif event.is_action_pressed("ui_down"): #sets to normal
+	elif event.is_action_pressed("ui_down"): #sets to normal
 			if Globals.firsttimeblue == false and Globals.bluetutorial == false and Globals.bluediff == 0:
 				Globals.bluediff = 2
-		elif event.is_action_pressed("ui_right"): #sets to hard
+	elif event.is_action_pressed("ui_right"): #sets to hard
 			if Globals.firsttimeblue == false and Globals.bluetutorial == false and Globals.bluediff == 0:
 				Globals.bluediff = 3
 	
 func _process(_delta: float) -> void:
 	if Globals.bluediff != 0:
+		await Globals.trans_intro()
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/blue_left_rythm_game.tscn")
 	
 	

@@ -4,6 +4,7 @@ var plrchestdialogue: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Globals.trans_outro()
 	$CanvasLayer/aether_dialogue_box.hide()
 	$chest.hide()
 		

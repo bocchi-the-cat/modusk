@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://jp406q06bj6c"]
 
+[ext_resource type="Script" uid="uid://bijg82xa6fldr" path="res://scripts/blue_left_rythm_game.gd" id="1_3u6yr"]
+[ext_resource type="Texture2D" uid="uid://y0h8cqxt3imt" path="res://assets/bargames/rythmbg.png" id="2_cnbp8"]
+[ext_resource type="Texture2D" uid="uid://c25eji657yagy" path="res://assets/bargames/blue_yuri.png" id="3_ktkkv"]
+[ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="4_cnbp8"]
+[ext_resource type="Script" uid="uid://8vwdqg7ywpim" path="res://scripts/bluespeed.gd" id="5_ktkkv"]
+
 [node name="blue_left_rythm_game" type="Control" unique_id=410942266]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +13,87 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_3u6yr")
+
+[node name="bg" type="TextureRect" parent="." unique_id=144027775]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_cnbp8")
+
+[node name="yuri" type="TextureRect" parent="." unique_id=344538405]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -324.0
+offset_right = 192.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ktkkv")
+
+[node name="speed_border" type="ColorRect" parent="." unique_id=1870048179]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 82.0
+offset_right = 1008.0
+offset_bottom = 503.0
+color = Color(0.7095763, 0.45445907, 0.5371322, 1)
+
+[node name="speed_fill" type="ColorRect" parent="speed_border" unique_id=604694814]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 882.0
+offset_bottom = 415.0
+color = Color(0.11119679, 0.11119687, 0.11119679, 1)
+
+[node name="text" type="Label" parent="speed_border" unique_id=1604501028]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -321.5
+offset_right = 321.5
+offset_bottom = 65.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_cnbp8")
+theme_override_font_sizes/font_size = 28
+text = "Adjust your speed"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="speed" type="Label" parent="speed_border" unique_id=2054958966]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -39.0
+offset_bottom = 39.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_cnbp8")
+theme_override_font_sizes/font_size = 74
+text = "10"
+script = ExtResource("5_ktkkv")
+
+[node name="yuri" type="TextureRect" parent="speed_border" unique_id=1643015277]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 30.0
+offset_top = -190.5
+offset_right = 259.3333
+offset_bottom = 195.5
+grow_vertical = 2
+texture = ExtResource("3_ktkkv")
+expand_mode = 3

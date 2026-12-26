@@ -4,6 +4,7 @@ var price: float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Globals.trans_outro()
 	$CanvasLayer/aether_dialogue_box.hide()
 	if Globals.tutorial == true and Globals.day == 0:
 		$CanvasLayer/aether_dialogue_box.show()

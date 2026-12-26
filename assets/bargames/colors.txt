@@ -1,0 +1,8 @@
+DC143C - crimson left
+FFBF00 - mustard left-center
+
+87CEEB - sky blue right-center
+9B5DE5 - light violet right
+
+ red   yellow  sky   violet
+DC143C FFBF00 87CEEB 9B5DE5

@@ -24,15 +24,12 @@ offset_bottom = 40.0
 texture = ExtResource("2_hewwr")
 
 [node name="aether_dialogue_box" parent="." unique_id=73667152 instance=ExtResource("3_of7m4")]
-visible = false
 layout_mode = 1
 
 [node name="kat_dialogue_box" parent="." unique_id=889035016 instance=ExtResource("4_m3rdd")]
-visible = false
 layout_mode = 1
 
 [node name="tutorial_border" type="ColorRect" parent="." unique_id=1971400489]
-visible = false
 layout_mode = 0
 offset_left = 120.0
 offset_top = 82.0
@@ -56,7 +53,7 @@ offset_right = 896.0
 offset_bottom = 99.0
 theme_override_fonts/font = ExtResource("5_8matq")
 theme_override_font_sizes/font_size = 28
-text = "when the note gets to the jury line
+text = "when the note gets to the yuri line
 Press the coresponding key"
 horizontal_alignment = 1
 autowrap_mode = 2
