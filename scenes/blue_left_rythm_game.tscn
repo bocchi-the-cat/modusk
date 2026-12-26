@@ -4,7 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://y0h8cqxt3imt" path="res://assets/bargames/rythmbg.png" id="2_cnbp8"]
 [ext_resource type="Texture2D" uid="uid://c25eji657yagy" path="res://assets/bargames/blue_yuri.png" id="3_ktkkv"]
 [ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="4_cnbp8"]
-[ext_resource type="Script" uid="uid://8vwdqg7ywpim" path="res://scripts/bluespeed.gd" id="5_ktkkv"]
+[ext_resource type="Texture2D" uid="uid://bsjk1pdvnbl3f" path="res://assets/bargames/yuributtons.png" id="5_g2tjf"]
+[ext_resource type="Script" uid="uid://bag4y4exs7d5p" path="res://scripts/blue_left_rythm_gameplay.gd" id="6_ml64l"]
 
 [node name="blue_left_rythm_game" type="Control" unique_id=410942266]
 layout_mode = 3
@@ -36,6 +37,86 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_ktkkv")
 
+[node name="targets" type="Node2D" parent="yuri" unique_id=625901256]
+z_index = 10
+script = ExtResource("6_ml64l")
+
+[node name="red" type="Sprite2D" parent="yuri/targets" unique_id=690620971]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(55, 524)
+texture = ExtResource("5_g2tjf")
+region_enabled = true
+region_rect = Rect2(0, 0, 86, 29)
+
+[node name="yellow" type="Sprite2D" parent="yuri/targets" unique_id=1473158606]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(146, 524)
+texture = ExtResource("5_g2tjf")
+region_enabled = true
+region_rect = Rect2(86, 0, 86, 29)
+
+[node name="blue" type="Sprite2D" parent="yuri/targets" unique_id=579341423]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(237, 524)
+texture = ExtResource("5_g2tjf")
+region_enabled = true
+region_rect = Rect2(172, 0, 86, 29)
+
+[node name="violet" type="Sprite2D" parent="yuri/targets" unique_id=320106707]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(328, 524)
+texture = ExtResource("5_g2tjf")
+region_enabled = true
+region_rect = Rect2(258, 0, 86, 29)
+
+[node name="score_label" type="Label" parent="." unique_id=399655412]
+visible = false
+layout_mode = 0
+offset_left = 34.0
+offset_top = 24.0
+offset_right = 364.0
+offset_bottom = 64.0
+theme_override_fonts/font = ExtResource("4_cnbp8")
+theme_override_font_sizes/font_size = 28
+text = "score: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="misses_label" type="Label" parent="." unique_id=1681559892]
+visible = false
+layout_mode = 0
+offset_left = 788.0
+offset_top = 24.0
+offset_right = 1118.0
+offset_bottom = 64.0
+theme_override_fonts/font = ExtResource("4_cnbp8")
+theme_override_font_sizes/font_size = 28
+text = "misses: 0"
+vertical_alignment = 1
+
+[node name="result_label" type="Label" parent="misses_label" unique_id=1690571865]
+layout_mode = 0
+offset_left = -384.0
+offset_top = 46.0
+offset_right = -40.0
+offset_bottom = 436.0
+theme_override_fonts/font = ExtResource("4_cnbp8")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="feedback_label" type="Label" parent="." unique_id=1553201078]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 420.0
+offset_right = 756.0
+offset_bottom = 470.0
+theme_override_fonts/font = ExtResource("4_cnbp8")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="speed_border" type="ColorRect" parent="." unique_id=1870048179]
 layout_mode = 0
 offset_left = 70.0
@@ -63,7 +144,7 @@ offset_bottom = 65.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("4_cnbp8")
 theme_override_font_sizes/font_size = 28
-text = "Adjust your speed"
+text = "Adjust your note speed"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -82,18 +163,4 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_cnbp8")
 theme_override_font_sizes/font_size = 74
-text = "10"
-script = ExtResource("5_ktkkv")
-
-[node name="yuri" type="TextureRect" parent="speed_border" unique_id=1643015277]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 20.0
-offset_top = -237.4375
-offset_right = 300.0
-offset_bottom = 236.75
-grow_vertical = 2
-texture = ExtResource("3_ktkkv")
-expand_mode = 5
+text = "1500"
