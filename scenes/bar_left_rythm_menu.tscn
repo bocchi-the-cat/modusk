@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://db4tcsg0jqvgg"]
+
+[ext_resource type="Script" uid="uid://rmnmwcqifsnv" path="res://scripts/bar_left_rythm_menu.gd" id="1_eo0n0"]
+[ext_resource type="Texture2D" uid="uid://y0h8cqxt3imt" path="res://assets/bargames/rythmbg.png" id="2_hewwr"]
+[ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="3_of7m4"]
+[ext_resource type="PackedScene" uid="uid://dclm8gx65h1xq" path="res://scenes/kat_dialogue_box.tscn" id="4_m3rdd"]
+[ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="5_8matq"]
+[ext_resource type="Texture2D" uid="uid://duti27sl3sq55" path="res://assets/bargames/controller.png" id="6_2rw8n"]
+[ext_resource type="Texture2D" uid="uid://dubi1dj38gorp" path="res://assets/bargames/keyboard.png" id="7_h5ipv"]
+
+[node name="bar_left_rythm" type="Control" unique_id=562299165]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eo0n0")
+
+[node name="bg_img" type="TextureRect" parent="." unique_id=24495655]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_hewwr")
+
+[node name="aether_dialogue_box" parent="." unique_id=73667152 instance=ExtResource("3_of7m4")]
+visible = false
+layout_mode = 1
+
+[node name="kat_dialogue_box" parent="." unique_id=889035016 instance=ExtResource("4_m3rdd")]
+visible = false
+layout_mode = 1
+
+[node name="tutorial_border" type="ColorRect" parent="." unique_id=1971400489]
+visible = false
+layout_mode = 0
+offset_left = 120.0
+offset_top = 82.0
+offset_right = 1008.0
+offset_bottom = 503.0
+color = Color(0.7095763, 0.45445907, 0.5371322, 1)
+
+[node name="tutorial_fill" type="ColorRect" parent="tutorial_border" unique_id=983106468]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 882.0
+offset_bottom = 415.0
+color = Color(0.11119679, 0.11119687, 0.11119679, 1)
+
+[node name="Label" type="Label" parent="tutorial_border" unique_id=1033276180]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 896.0
+offset_bottom = 99.0
+theme_override_fonts/font = ExtResource("5_8matq")
+theme_override_font_sizes/font_size = 28
+text = "when the note gets to the jury line
+Press the coresponding key"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="controller" type="TextureRect" parent="tutorial_border" unique_id=1931763901]
+layout_mode = 0
+offset_left = -13.0
+offset_top = 101.0
+offset_right = 486.40594
+offset_bottom = 413.0
+texture = ExtResource("6_2rw8n")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="keyboard" type="TextureRect" parent="tutorial_border" unique_id=657929807]
+layout_mode = 0
+offset_left = 403.0
+offset_top = 163.0
+offset_right = 859.34863
+offset_bottom = 401.0
+texture = ExtResource("7_h5ipv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="diff_easy" type="Label" parent="." unique_id=559899341]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -183.0
+offset_right = 359.0
+offset_bottom = 183.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_8matq")
+theme_override_font_sizes/font_size = 75
+text = "< EASY"
+vertical_alignment = 1
+
+[node name="diff_normal" type="Label" parent="." unique_id=966389989]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -66.0
+offset_right = 132.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("5_8matq")
+theme_override_font_sizes/font_size = 75
+text = "NORMAL
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="diff_normal_arrrow" type="Label" parent="diff_normal" unique_id=935231737]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = 5.0
+offset_right = 299.5
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+theme_override_fonts/font = ExtResource("5_8matq")
+theme_override_font_sizes/font_size = 75
+text = "<"
+vertical_alignment = 2
+
+[node name="diff_hard" type="Label" parent="." unique_id=1574049702]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -359.0
+offset_top = -183.0
+offset_bottom = 183.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_8matq")
+theme_override_font_sizes/font_size = 75
+text = "HARD >"
+horizontal_alignment = 2
+vertical_alignment = 1

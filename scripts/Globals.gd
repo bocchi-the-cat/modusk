@@ -19,6 +19,12 @@ var selectedseed: int = 0
 var firsttime: bool = true
 var firsttimered: bool = true # red RIGHT side
 var firsttimeblue: bool = true # blue LEFT side
+var bluetutorial: bool = false 
+var bluediff: int = 0 
+#0 none
+#1 easy
+#2 normal
+#3 hard
 
 # -1 empty
 # 0 carrot
@@ -128,7 +134,7 @@ func trans_intro():
 	rect.color = Color.BLACK
 	rect.size.y = get_viewport().get_visible_rect().size.y
 	rect.position.x = get_viewport().get_visible_rect().size.x
-	get_tree().root.add_child(rect)
+	get_tree().root.add_child.call_deferred(rect)
 
 	var tween = create_tween()
 	tween.tween_property(rect, "size:x", get_viewport().get_visible_rect().size.x, 0.3)

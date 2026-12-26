@@ -34,12 +34,16 @@ func _ready() -> void:
 		await kat("SO PICK A SIDE AND GO FOR ITTTTT")
 		$canvas/alcohols.show() #this should be under *_intro
 		$canvas/tabletop.show()
-		for i in range(101):
+		$canvas/aether_dialogue_box.hide()
+		$canvas/kat_dialogue_box.hide()
+		for i in range(101): # dunno how to fix it being too soon without timing it using wait
 			$canvas/alcohols_intro.modulate.a = 1.0 - (i / 100.0)
 			$canvas/tabletop_intro.modulate.a = 1.0 - (i / 100.0)
 			await get_tree().create_timer(0.01).timeout
 		$canvas/alcohols_intro.hide() 
 		$canvas/tabletop_intro.hide() #shows intro instead
+		$canvas/left_arrow.show()
+		$canvas/right_arrow.show()
 		Globals.firsttime = false
 		return # FINISHED
 	
@@ -50,10 +54,11 @@ func _process(_delta: float) -> void:
 			return
 			
 func _input(event):
-	if event.is_action_pressed("ui_right"):
-		if Globals.firsttime == false:
-			get_tree().call_deferred("change_scene_to_file", "res://scenes/bar_left_rythm.tscn")
 	if event.is_action_pressed("ui_left"):
+		if Globals.firsttime == false:
+			await Globals.trans_intro()
+			get_tree().call_deferred("change_scene_to_file", "res://scenes/bar_left_rythm_menu.tscn")
+	if event.is_action_pressed("ui_right"):
 		if Globals.firsttime == false:
 			print("im sorry its TODO") ## TODO
 			return
@@ -66,7 +71,7 @@ func aether(x): #omg i shouldve done this a long time ago
 	await Globals.wait_for_continue()
 	
 func kat(x):
-	$canvas/kat_dialogue_box.show()
 	$canvas/aether_dialogue_box.hide()
+	$canvas/kat_dialogue_box.show()
 	Globals.textbox = x
 	await Globals.wait_for_continue()
