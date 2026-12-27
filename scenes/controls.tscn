@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://cgw3pol7onrhv"]
+
+[ext_resource type="Script" uid="uid://cjd1km7xmg10b" path="res://scripts/controls.gd" id="1_aa41a"]
+[ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="2_qifi2"]
+[ext_resource type="Texture2D" uid="uid://cnxiygi6ldnk2" path="res://assets/schemes/Keyboard & Mouse/Dark/W_Key_Dark.png" id="3_1q0lp"]
+[ext_resource type="Texture2D" uid="uid://b08yt3bhm4gce" path="res://assets/schemes/Keyboard & Mouse/Dark/A_Key_Dark.png" id="4_oo203"]
+[ext_resource type="Texture2D" uid="uid://cubbj8vt7gcbx" path="res://assets/schemes/Keyboard & Mouse/Dark/S_Key_Dark.png" id="5_2ql8e"]
+[ext_resource type="Texture2D" uid="uid://j4djde5ifcvx" path="res://assets/schemes/Keyboard & Mouse/Dark/D_Key_Dark.png" id="6_54f2a"]
+[ext_resource type="Texture2D" uid="uid://dioask3col3p3" path="res://assets/schemes/Keyboard & Mouse/Dark/Arrow_Up_Key_Dark.png" id="7_8odh1"]
+[ext_resource type="Texture2D" uid="uid://cwyfoi2wn27if" path="res://assets/schemes/Keyboard & Mouse/Dark/Arrow_Left_Key_Dark.png" id="8_ai0qo"]
+[ext_resource type="Texture2D" uid="uid://1g0jvidpkdlb" path="res://assets/schemes/Keyboard & Mouse/Dark/Arrow_Down_Key_Dark.png" id="9_pbj41"]
+[ext_resource type="Texture2D" uid="uid://drq8ombvr0e1r" path="res://assets/schemes/Keyboard & Mouse/Dark/Arrow_Right_Key_Dark.png" id="10_1qxo2"]
+[ext_resource type="Texture2D" uid="uid://dvdt20hi0wuqy" path="res://assets/schemes/Keyboard & Mouse/Dark/Enter_Key_Dark.png" id="11_cg5a3"]
+[ext_resource type="Texture2D" uid="uid://clnusllnaptbo" path="res://assets/schemes/Keyboard & Mouse/Dark/E_Key_Dark.png" id="12_cu4c0"]
+[ext_resource type="Texture2D" uid="uid://bmti41nj7isfx" path="res://assets/schemes/Xbox Series/XboxSeriesX_Left_Stick.png" id="13_ixi2v"]
+[ext_resource type="Texture2D" uid="uid://dn4inuaxbqq1" path="res://assets/schemes/Xbox Series/XboxSeriesX_Dpad.png" id="14_iueda"]
+[ext_resource type="Texture2D" uid="uid://db40y32eymfjb" path="res://assets/schemes/Xbox Series/XboxSeriesX_X.png" id="15_l8lr7"]
+[ext_resource type="Texture2D" uid="uid://buqp4miqmf1nc" path="res://assets/schemes/Xbox Series/XboxSeriesX_A.png" id="16_4y2ou"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ahaeo"]
+
+[node name="Controls" type="Control" unique_id=690845536]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aa41a")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=509846892]
+custom_minimum_size = Vector2(1152, 648)
+custom_maximum_size = Vector2(1152, 648)
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(5.4147094e-08, 0.16769385, 0.18822417, 1)
+
+[node name="backtomainmenu_button" type="Button" parent="." unique_id=2052346242]
+layout_mode = 0
+offset_left = 944.0
+offset_top = 596.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_colors/font_focus_color = Color(1, 0.4, 0.4, 1)
+theme_override_colors/font_hover_color = Color(1, 0.4, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_qifi2")
+theme_override_font_sizes/font_size = 59
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ahaeo")
+text = "← BACK"
+
+[node name="keyboard" type="Label" parent="." unique_id=1159144776]
+layout_mode = 0
+offset_left = 375.0
+offset_top = 13.0
+offset_right = 624.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("2_qifi2")
+theme_override_font_sizes/font_size = 53
+text = "KEYBOARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="keyboard_W" type="TextureRect" parent="keyboard" unique_id=167720181]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 77.0
+offset_right = 167.0
+offset_bottom = 177.0
+texture = ExtResource("3_1q0lp")
+
+[node name="keyboard_A" type="TextureRect" parent="keyboard/keyboard_W" unique_id=1245527146]
+layout_mode = 0
+offset_left = -78.0
+offset_top = 74.0
+offset_right = 22.0
+offset_bottom = 174.0
+texture = ExtResource("4_oo203")
+
+[node name="keyboard_S" type="TextureRect" parent="keyboard/keyboard_W" unique_id=467595839]
+layout_mode = 0
+offset_top = 74.0
+offset_right = 100.0
+offset_bottom = 174.0
+texture = ExtResource("5_2ql8e")
+
+[node name="keyboard_D" type="TextureRect" parent="keyboard/keyboard_W" unique_id=400361452]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 74.0
+offset_right = 177.0
+offset_bottom = 174.0
+texture = ExtResource("6_54f2a")
+
+[node name="arrow_up" type="TextureRect" parent="keyboard" unique_id=1890737839]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 232.0
+offset_right = 167.0
+offset_bottom = 332.0
+texture = ExtResource("7_8odh1")
+
+[node name="arrow_left" type="TextureRect" parent="keyboard/arrow_up" unique_id=85804578]
+layout_mode = 0
+offset_left = -78.0
+offset_top = 74.0
+offset_right = 22.0
+offset_bottom = 174.0
+texture = ExtResource("8_ai0qo")
+
+[node name="arrow_down" type="TextureRect" parent="keyboard/arrow_up" unique_id=885680482]
+layout_mode = 0
+offset_top = 74.0
+offset_right = 100.0
+offset_bottom = 174.0
+texture = ExtResource("9_pbj41")
+
+[node name="arrow_right" type="TextureRect" parent="keyboard/arrow_up" unique_id=217194864]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 74.0
+offset_right = 177.0
+offset_bottom = 174.0
+texture = ExtResource("10_1qxo2")
+
+[node name="enter" type="TextureRect" parent="keyboard" unique_id=460872206]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 420.0
+offset_right = 94.0
+offset_bottom = 520.0
+texture = ExtResource("11_cg5a3")
+
+[node name="E" type="TextureRect" parent="keyboard/enter" unique_id=1369193645]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 5.0
+offset_right = 227.0
+offset_bottom = 105.0
+texture = ExtResource("12_cu4c0")
+
+[node name="controller" type="Label" parent="." unique_id=1569073424]
+layout_mode = 0
+offset_left = 805.0
+offset_top = 22.0
+offset_right = 1116.0
+offset_bottom = 109.0
+theme_override_fonts/font = ExtResource("2_qifi2")
+theme_override_font_sizes/font_size = 53
+text = "CONTROLLER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ls" type="TextureRect" parent="controller" unique_id=1010738791]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 107.0
+offset_right = 210.0
+offset_bottom = 207.0
+texture = ExtResource("13_ixi2v")
+
+[node name="dpad" type="TextureRect" parent="controller" unique_id=1768512753]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 268.0
+offset_right = 210.0
+offset_bottom = 368.0
+texture = ExtResource("14_iueda")
+
+[node name="X" type="TextureRect" parent="controller" unique_id=1046107896]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 411.0
+offset_right = 124.0
+offset_bottom = 511.0
+texture = ExtResource("15_l8lr7")
+
+[node name="A" type="TextureRect" parent="controller/X" unique_id=1028865125]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 4.0
+offset_right = 215.0
+offset_bottom = 104.0
+texture = ExtResource("16_4y2ou")
+
+[node name="move" type="Label" parent="." unique_id=2095954231]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 139.0
+offset_right = 330.0
+offset_bottom = 226.0
+theme_override_fonts/font = ExtResource("2_qifi2")
+theme_override_font_sizes/font_size = 53
+text = "MOVE:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ui" type="Label" parent="move" unique_id=764609697]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 154.0
+offset_right = 334.0
+offset_bottom = 251.0
+theme_override_fonts/font = ExtResource("2_qifi2")
+theme_override_font_sizes/font_size = 53
+text = "UI NAVIGATION:"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="confirm" type="Label" parent="move" unique_id=1784780256]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 295.0
+offset_right = 334.0
+offset_bottom = 392.0
+theme_override_fonts/font = ExtResource("2_qifi2")
+theme_override_font_sizes/font_size = 53
+text = "CONFIRM:"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

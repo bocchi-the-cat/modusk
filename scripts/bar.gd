@@ -54,11 +54,11 @@ func _process(_delta: float) -> void:
 			return
 			
 func _input(event):
-	if event.is_action_pressed("ui_left"):
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
 		if Globals.firsttime == false:
 			await Globals.trans_intro()
 			get_tree().call_deferred("change_scene_to_file", "res://scenes/bar_left_rythm_menu.tscn")
-	if event.is_action_pressed("ui_right"):
+	if event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
 		if Globals.firsttime == false:
 			print("im sorry its TODO") ## TODO
 			return

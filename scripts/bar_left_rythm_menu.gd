@@ -37,13 +37,13 @@ func _input(event):
 			Globals.firsttimeblue = false
 			Globals.bluetutorial = false
 			diff_selector()
-	if event.is_action_pressed("ui_left"): #sets to easy
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"): #sets to easy
 		if Globals.firsttimeblue == false and Globals.bluetutorial == false and Globals.bluediff == 0:
 			Globals.bluediff = 1
-	elif event.is_action_pressed("ui_down"): #sets to normal
+	elif event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"): #sets to normal
 			if Globals.firsttimeblue == false and Globals.bluetutorial == false and Globals.bluediff == 0:
 				Globals.bluediff = 2
-	elif event.is_action_pressed("ui_right"): #sets to hard
+	elif event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"): #sets to hard
 			if Globals.firsttimeblue == false and Globals.bluetutorial == false and Globals.bluediff == 0:
 				Globals.bluediff = 3
 	

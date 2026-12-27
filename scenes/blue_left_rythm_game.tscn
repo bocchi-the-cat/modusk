@@ -94,12 +94,12 @@ theme_override_font_sizes/font_size = 28
 text = "misses: 0"
 vertical_alignment = 1
 
-[node name="result_label" type="Label" parent="misses_label" unique_id=1690571865]
+[node name="result_label" type="Label" parent="." unique_id=1690571865]
 layout_mode = 0
-offset_left = -384.0
-offset_top = 46.0
-offset_right = -40.0
-offset_bottom = 436.0
+offset_left = 404.0
+offset_top = 70.0
+offset_right = 748.0
+offset_bottom = 460.0
 theme_override_fonts/font = ExtResource("4_cnbp8")
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1

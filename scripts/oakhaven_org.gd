@@ -5,6 +5,12 @@ var price: float = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Globals.trans_outro()
+	if Globals.controller == true:
+		$keyboard_W.hide()
+		$controller_ls.show()
+	else:
+		$keyboard_W.show()
+		$controller_ls.hide()
 	$CanvasLayer/aether_dialogue_box.hide()
 	if Globals.tutorial == true and Globals.day == 0:
 		$CanvasLayer/aether_dialogue_box.show()
@@ -43,7 +49,7 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_select"):
+	if event.is_action_pressed("ui_select") or event.is_action_pressed("ui_accept"):
 		if Globals.farmingtools == false: # since player starts w 3 caarrot seeds we dont allow planting
 			return
 		if Globals.cansell == true and Globals.holding[0] != -1: # check fif player is in sell area and is holding a plant

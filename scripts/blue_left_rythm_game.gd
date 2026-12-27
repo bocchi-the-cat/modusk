@@ -9,9 +9,9 @@ func _ready() -> void:
 
 func _input(event):
 	if $yuri/targets.state == "menu":
-		if event.is_action_pressed("ui_left"):
+		if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
 			Globals.bluespeed -= 50
-		if event.is_action_pressed("ui_right"):
+		if event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
 			Globals.bluespeed += 50
 		if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_select"):
 			$yuri/targets.state = "waiting"

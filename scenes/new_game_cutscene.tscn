@@ -11,6 +11,8 @@
 [ext_resource type="AudioStream" uid="uid://ochqagefyo5c" path="res://assets/cutscenes/start.mp3" id="7_gtt8i"]
 [ext_resource type="AudioStream" uid="uid://dgfmplp0l75nb" path="res://assets/cutscenes/roll.mp3" id="8_sggqm"]
 [ext_resource type="AudioStream" uid="uid://ceervaiaawgl5" path="res://assets/cutscenes/end.mp3" id="9_1mqu7"]
+[ext_resource type="Texture2D" uid="uid://buqp4miqmf1nc" path="res://assets/schemes/Xbox Series/XboxSeriesX_A.png" id="12_sggqm"]
+[ext_resource type="Texture2D" uid="uid://clnusllnaptbo" path="res://assets/schemes/Keyboard & Mouse/Dark/E_Key_Dark.png" id="13_1mqu7"]
 
 [node name="new_game_cutscene" type="Node2D" unique_id=1670878349]
 script = ExtResource("1_77t35")
@@ -73,3 +75,21 @@ grow_horizontal = 1
 grow_vertical = 0
 
 [node name="ui_scene" parent="CanvasLayer" unique_id=1520158015 instance=ExtResource("4_1qmn3")]
+
+[node name="controller_A" type="TextureRect" parent="." unique_id=1659580345]
+offset_left = 1106.0
+offset_top = 601.0
+offset_right = 1153.0
+offset_bottom = 648.0
+texture = ExtResource("12_sggqm")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="keyboard_E" type="TextureRect" parent="." unique_id=1537793659]
+offset_left = 1101.0
+offset_top = 596.0
+offset_right = 1157.0
+offset_bottom = 650.0
+texture = ExtResource("13_1mqu7")
+expand_mode = 1
+stretch_mode = 4

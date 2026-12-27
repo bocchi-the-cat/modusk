@@ -5,6 +5,12 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Globals.trans_outro()
+	if Globals.controller == true:
+		$controller_A.show()
+		$keyboard_E.hide()
+	else:
+		$controller_A.hide()
+		$keyboard_E.show()
 	$some_time_later_scene/CanvasLayer/press_to_continue.hide() #hide individually to trigger a bit later
 	$some_time_later_scene/CanvasLayer.hide()
 	$CanvasLayer/ui_scene/money.show()

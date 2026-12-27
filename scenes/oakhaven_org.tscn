@@ -9,6 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://dhkfk2tl0hk3q" path="res://scenes/rain_scene.tscn" id="4_snlfn"]
 [ext_resource type="Script" uid="uid://2u38cy2dcidd" path="res://scripts/player.gd" id="5_cmsjr"]
 [ext_resource type="Texture2D" uid="uid://xjjugokhyo4o" path="res://assets/characters/aether/aether_spritesheet.png" id="6_14a7q"]
+[ext_resource type="Texture2D" uid="uid://cnxiygi6ldnk2" path="res://assets/schemes/Keyboard & Mouse/Dark/W_Key_Dark.png" id="10_6nbod"]
+[ext_resource type="Texture2D" uid="uid://b08yt3bhm4gce" path="res://assets/schemes/Keyboard & Mouse/Dark/A_Key_Dark.png" id="11_bhasw"]
+[ext_resource type="Texture2D" uid="uid://cubbj8vt7gcbx" path="res://assets/schemes/Keyboard & Mouse/Dark/S_Key_Dark.png" id="12_tvcop"]
+[ext_resource type="Texture2D" uid="uid://j4djde5ifcvx" path="res://assets/schemes/Keyboard & Mouse/Dark/D_Key_Dark.png" id="13_xu23j"]
+[ext_resource type="Texture2D" uid="uid://clnusllnaptbo" path="res://assets/schemes/Keyboard & Mouse/Dark/E_Key_Dark.png" id="14_v27yb"]
+[ext_resource type="Texture2D" uid="uid://bmti41nj7isfx" path="res://assets/schemes/Xbox Series/XboxSeriesX_Left_Stick.png" id="15_xu23j"]
+[ext_resource type="Texture2D" uid="uid://db40y32eymfjb" path="res://assets/schemes/Xbox Series/XboxSeriesX_X.png" id="16_v27yb"]
+[ext_resource type="Texture2D" uid="uid://buqp4miqmf1nc" path="res://assets/schemes/Xbox Series/XboxSeriesX_A.png" id="17_7vy4s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_14a7q"]
 texture = ExtResource("2_6atj5")
@@ -1229,6 +1237,7 @@ size = Vector2(86, 181)
 script = ExtResource("1_xf1d1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1917612603]
+visible = false
 
 [node name="aether_dialogue_box" parent="CanvasLayer" unique_id=73667152 instance=ExtResource("2_ifrq6")]
 
@@ -1318,6 +1327,70 @@ shape = SubResource("RectangleShape2D_7y3yr")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bar_trigger" unique_id=1491994158]
 position = Vector2(46, 341)
 shape = SubResource("RectangleShape2D_7cf4t")
+
+[node name="keyboard_W" type="TextureRect" parent="." unique_id=481296176]
+visible = false
+offset_left = 264.00003
+offset_top = 572.00006
+offset_right = 364.00003
+offset_bottom = 672.00006
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("10_6nbod")
+
+[node name="keyboard_A" type="TextureRect" parent="keyboard_W" unique_id=442019636]
+layout_mode = 0
+offset_left = -78.0
+offset_top = 74.0
+offset_right = 22.0
+offset_bottom = 174.0
+texture = ExtResource("11_bhasw")
+
+[node name="keyboard_S" type="TextureRect" parent="keyboard_W" unique_id=1747858669]
+layout_mode = 0
+offset_top = 74.0
+offset_right = 100.0
+offset_bottom = 174.0
+texture = ExtResource("12_tvcop")
+
+[node name="keyboard_D" type="TextureRect" parent="keyboard_W" unique_id=1096201817]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 74.0
+offset_right = 177.0
+offset_bottom = 174.0
+texture = ExtResource("13_xu23j")
+
+[node name="E" type="TextureRect" parent="keyboard_W" unique_id=2043351860]
+layout_mode = 0
+offset_left = 224.99994
+offset_top = 67.49984
+offset_right = 324.99994
+offset_bottom = 167.49985
+texture = ExtResource("14_v27yb")
+
+[node name="controller_ls" type="TextureRect" parent="." unique_id=541278571]
+offset_left = 244.0
+offset_top = 579.0
+offset_right = 399.0
+offset_bottom = 734.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("15_xu23j")
+
+[node name="X" type="TextureRect" parent="controller_ls" unique_id=1182064429]
+layout_mode = 0
+offset_left = 167.49997
+offset_top = 64.99997
+offset_right = 267.49997
+offset_bottom = 164.99997
+texture = ExtResource("16_v27yb")
+
+[node name="A" type="TextureRect" parent="controller_ls/X" unique_id=1221207398]
+layout_mode = 0
+offset_left = 115.0
+offset_top = -1.0
+offset_right = 215.0
+offset_bottom = 99.0
+texture = ExtResource("17_7vy4s")
 
 [connection signal="body_entered" from="trees/sell a area" to="player" method="_on_sell_a_area_body_entered"]
 [connection signal="body_exited" from="trees/sell a area" to="player" method="_on_sell_a_area_body_exited"]

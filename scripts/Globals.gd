@@ -1,6 +1,7 @@
 extends Node
 
 var tutorial: bool = true
+var controller: bool = false
 
 var money: int = 0
 var textbox: String = ""
@@ -14,6 +15,7 @@ var cansell: bool = false #area detector in oakhaven
 #			   plant, rarity
 var holding = [-1, "rarity"]
 var selectedseed: int = 0 
+
 
 ## bar
 var firsttime: bool = true
@@ -123,10 +125,10 @@ func wait(time: Variant) -> void:
 
 
 func wait_for_continue() -> void:
-	while Input.is_action_pressed("ui_accept"):
+	while Input.is_action_pressed("ui_accept") or Input.is_action_pressed("ui_select"):
 		await get_tree().process_frame
-		
-	while not Input.is_action_just_pressed("ui_accept"):
+
+	while not (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_select")):
 		await get_tree().process_frame
 		
 
