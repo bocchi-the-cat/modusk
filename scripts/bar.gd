@@ -4,12 +4,19 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Globals.trans_outro() #dont use await for set up time
+	Globals.beeninbartoday = true
+	Globals.barvisits += 1 
 	$canvas/kat_dialogue_box.hide()
 	$canvas/aether_dialogue_box.hide()
 	$canvas/alcohols.show()
 	$canvas/tabletop.show()
+	$canvas/alcohols_intro.hide()
+	$canvas/tabletop_intro.hide()
+	$canvas/tutorial_border.show()
 	$canvas/left_arrow.show()
 	$canvas/right_arrow.show()
+	$canvas/down_arrow.hide()
+	$canvas/tutorial_border.hide()
 	if Globals.firsttime == true: # intro dialogue
 		$canvas/alcohols.hide() 
 		$canvas/tabletop.hide() #shows intro instead
@@ -46,12 +53,33 @@ func _ready() -> void:
 		$canvas/right_arrow.show()
 		Globals.firsttime = false
 		return # FINISHED
-	
+	if Globals.barvisits == 4:
+		Globals.firsttime = true #will not hurt to reuse variables
+		$canvas/left_arrow.hide()
+		$canvas/right_arrow.hide()
+		await kat("You have been commimg quite freqently.")
+		await kat("Yet you still look familiar. Like I've seen you somewhere.")
+		await aether("You're being really mistaken, I'm not getting any Dejavu.")
+		await kat("Well we can still be friends anyways can we not?")
+		await aether("Yeah sure.")
+		
+		$canvas/aether_dialogue_box.hide()
+		$canvas/kat_dialogue_box.hide()
+		
+		$canvas/tutorial_border.show()
+		await Globals.wait_for_continue()
+		$canvas/tutorial_border.hide()
+		Globals.firsttime = false
+		$canvas/down_arrow.show()
+		$canvas/right_arrow.show()
+		$canvas/left_arrow.show()
+	if Globals.barvisits > 4 and Globals.firsttime == false:
+		$canvas/down_arrow.show() 
+		
 
 
 func _process(_delta: float) -> void:
-		if Globals.firsttime == false:
-			return
+	pass #IDK THE DIFF BETWEEN PASS AND RETURN
 			
 func _input(event):
 	if event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
@@ -62,6 +90,9 @@ func _input(event):
 		if Globals.firsttime == false:
 			print("im sorry its TODO") ## TODO
 			return
+	if event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
+		if Globals.barvisits > 4 and Globals.firsttime == false:
+			get_tree().call_deferred("change_scene_to_file", "res://scenes/bar_kat_friendship.tscn")
 
 
 func aether(x): #omg i shouldve done this a long time ago

@@ -117,5 +117,17 @@ func _on_door_trigger_body_entered_TO_ORG(body: Node2D) -> void: #enters the orp
 func _on_bar_trigger_body_entered(body: Node2D) -> void: # trigger to the bar
 	if body != self:
 		return
+	if Globals.farmingtools == false:
+		$"../CanvasLayer/aether_dialogue_box".show()
+		Globals.textbox = "Its raining and im tired. Shouldn't wander around in the forest."
+		await Globals.wait_for_continue()
+		$"../CanvasLayer/aether_dialogue_box".hide()
+		return
+	if Globals.beeninbartoday == true:
+		$"../CanvasLayer/aether_dialogue_box".show()
+		Globals.textbox = "Tommorow... maybe..."
+		await Globals.wait_for_continue()
+		$"../CanvasLayer/aether_dialogue_box".hide()
+		return
 	await Globals.trans_intro()
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/bar.tscn")

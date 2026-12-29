@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dclm8gx65h1xq" path="res://scenes/kat_dialogue_box.tscn" id="4_efgdo"]
 [ext_resource type="Texture2D" uid="uid://c3y341i3wpapc" path="res://assets/bar/tabletop_intro.png" id="5_l1w72"]
 [ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="8_l1w72"]
+[ext_resource type="Texture2D" uid="uid://1g0jvidpkdlb" path="res://assets/schemes/Keyboard & Mouse/Dark/Arrow_Down_Key_Dark.png" id="9_5qaxt"]
+[ext_resource type="Texture2D" uid="uid://cubbj8vt7gcbx" path="res://assets/schemes/Keyboard & Mouse/Dark/S_Key_Dark.png" id="10_cmq8q"]
+[ext_resource type="Texture2D" uid="uid://bh7fgglor20y0" path="res://assets/schemes/Xbox Series/XboxSeriesX_Dpad_Down.png" id="11_i5gm6"]
+[ext_resource type="Texture2D" uid="uid://bmti41nj7isfx" path="res://assets/schemes/Xbox Series/XboxSeriesX_Left_Stick.png" id="12_7uitc"]
 
 [node name="bar" type="Node2D" unique_id=901119766]
 script = ExtResource("1_qdsxc")
@@ -22,15 +26,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_bwlfd")
 
-[node name="alcohols_intro" type="TextureRect" parent="canvas" unique_id=1600178905]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = -1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("3_7r073")
-
 [node name="tabletop" type="TextureRect" parent="canvas" unique_id=475247776]
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,6 +34,15 @@ offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_x848m")
+
+[node name="alcohols_intro" type="TextureRect" parent="canvas" unique_id=1600178905]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_7r073")
 
 [node name="tabletop_intro" type="TextureRect" parent="canvas" unique_id=1697044336]
 anchors_preset = 15
@@ -67,6 +71,17 @@ theme_override_font_sizes/font_size = 145
 text = "<"
 vertical_alignment = 1
 
+[node name="rythm_label" type="Label" parent="canvas/left_arrow" unique_id=1025500157]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 105.5
+offset_right = 209.0
+offset_bottom = 142.5
+theme_override_colors/font_color = Color(0.3795, 0.69, 0.69, 1)
+theme_override_fonts/font = ExtResource("8_l1w72")
+theme_override_font_sizes/font_size = 42
+text = "Rythm"
+
 [node name="right_arrow" type="Label" parent="canvas" unique_id=290769794]
 anchors_preset = 6
 anchor_left = 1.0
@@ -84,3 +99,120 @@ theme_override_font_sizes/font_size = 145
 text = ">"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="X_label" type="Label" parent="canvas/right_arrow" unique_id=604701513]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 104.5
+offset_right = 297.0
+offset_bottom = 141.5
+theme_override_colors/font_color = Color(0.82, 0, 0.16400023, 1)
+theme_override_fonts/font = ExtResource("8_l1w72")
+theme_override_font_sizes/font_size = 42
+text = "TODO"
+
+[node name="down_arrow" type="Label" parent="canvas" unique_id=812034131]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 127.0
+offset_top = -85.0
+offset_right = 212.0
+offset_bottom = 162.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = 1.5707964
+theme_override_colors/font_color = Color(1, 1, 1, 0.5803922)
+theme_override_fonts/font = ExtResource("8_l1w72")
+theme_override_font_sizes/font_size = 145
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="friendship_label" type="Label" parent="canvas/down_arrow" unique_id=622594107]
+layout_mode = 0
+offset_left = -41.0
+offset_top = 251.00002
+offset_right = 205.0
+offset_bottom = 288.0
+rotation = -1.5707964
+theme_override_colors/font_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_fonts/font = ExtResource("8_l1w72")
+theme_override_font_sizes/font_size = 42
+text = "Friendship"
+
+[node name="tutorial_border" type="ColorRect" parent="canvas" unique_id=1080037389]
+offset_left = 120.0
+offset_top = 82.0
+offset_right = 1008.0
+offset_bottom = 503.0
+color = Color(0.7095763, 0.45445907, 0.5371322, 1)
+
+[node name="tutorial_fill" type="ColorRect" parent="canvas/tutorial_border" unique_id=1866617490]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 882.0
+offset_bottom = 415.0
+color = Color(0.11119679, 0.11119687, 0.11119679, 1)
+
+[node name="friendship" type="Label" parent="canvas/tutorial_border" unique_id=1966045121]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 896.0
+offset_bottom = 99.0
+theme_override_fonts/font = ExtResource("8_l1w72")
+theme_override_font_sizes/font_size = 28
+text = "You have unlocked a new feature!
+Friendship!
+Congratulations!
+
+By pressing Down while in the bar,
+you can now improve your friendship with kat!
+
+Try it now!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="down" type="TextureRect" parent="canvas/tutorial_border/friendship" unique_id=1243224477]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 318.0
+offset_right = 437.0
+offset_bottom = 397.0
+texture = ExtResource("9_5qaxt")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="S" type="TextureRect" parent="canvas/tutorial_border/friendship" unique_id=473004643]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 318.0
+offset_right = 358.0
+offset_bottom = 397.0
+texture = ExtResource("10_cmq8q")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="dpad_down" type="TextureRect" parent="canvas/tutorial_border/friendship" unique_id=149930092]
+layout_mode = 0
+offset_left = 437.0
+offset_top = 318.0
+offset_right = 516.0
+offset_bottom = 397.0
+texture = ExtResource("11_i5gm6")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="ls_down" type="TextureRect" parent="canvas/tutorial_border/friendship" unique_id=1618438656]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 318.0
+offset_right = 595.0
+offset_bottom = 397.0
+texture = ExtResource("12_7uitc")
+expand_mode = 1
+stretch_mode = 4

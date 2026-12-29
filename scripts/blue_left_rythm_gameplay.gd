@@ -49,6 +49,7 @@ func _input(event):
 	elif state == "done" and (event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_select")):
 		state = "leaving"
 		await Globals.trans_intro()
+		Globals.bluediff = 0 # so the difficulty resets
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/oakhaven_org.tscn")
 
 func prepare_game():
@@ -124,5 +125,5 @@ func finish_game():
 	for i in range(got.size()):
 		if got[i] > 0:
 			seed_text += "\n" + seed_names[i] + " x" + str(got[i])
-	$"../../feedback_label".text = ""
+	$"../../feedback_label".text = "" # /n is new line
 	$"../../result_label".text = "done!\nscore: " + str(results[0]) + "\nmisses: " + str(results[1]) + "\n\nseeds earned: " + str(earned) + seed_text + "\n\npress enter to continue"

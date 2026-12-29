@@ -17,7 +17,7 @@ scale_max = 3.0
 [node name="rain_scene" type="Node2D" unique_id=1038252582]
 script = ExtResource("1_dd1qo")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=863185416]
+[node name="rain_particles" type="GPUParticles2D" parent="." unique_id=863185416]
 position = Vector2(593, -104)
 rotation = 0.11868239
 amount = 3000
@@ -26,7 +26,11 @@ lifetime = 1.17
 randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_bw6k5")
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1588508424]
+[node name="rain_tint" type="CanvasModulate" parent="." unique_id=1588508424]
 position = Vector2(593, -104)
 rotation = 0.11868239
 color = Color(0.2726504, 0.3269993, 0.42164025, 1)
+
+[node name="normal_tint" type="CanvasModulate" parent="." unique_id=379138625]
+scale = Vector2(3.499999, 3.499999)
+color = Color(0.67068917, 0.6706896, 0.6706893, 1)

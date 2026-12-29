@@ -18,6 +18,9 @@ var selectedseed: int = 0
 
 
 ## bar
+var beeninbartoday: bool = false
+var barvisits: int = 0
+
 var firsttime: bool = true
 var firsttimered: bool = true # red RIGHT side
 var firsttimeblue: bool = true # blue LEFT side
@@ -55,6 +58,7 @@ var l3g = [0, 0, 0, 0, 0, 0] # Level 3 Growth
 
 func advance_day() -> void: # turbo shit code
 	Globals.day +=1
+	Globals.beeninbartoday = false
 	
 	for a in range(6): #loops to check if slot is filled
 		if l1p[a] != -1:
@@ -68,7 +72,7 @@ func advance_day() -> void: # turbo shit code
 		if l3p[e] != -1:
 			l3g[e] += 1
 
-	if Globals.day == 0 or Globals.day == 2 or Globals.day == 3 or Globals.day == 5 or Globals.day == 7 or Globals.day == 11 or Globals.day == 13 or Globals.day == 17 or Globals.day == 19: # rain check
+	if Globals.day == 0 or Globals.day == 2 or Globals.day == 3 or Globals.day == 5 or Globals.day == 7 or Globals.day == 11 or Globals.day == 13 or Globals.day == 17 or Globals.day == 19 or Globals.day == 23 or Globals.day == 29 or Globals.day == 31 or Globals.day == 37 or Globals.day == 41 or Globals.day == 43 or Globals.day == 47 or Globals.day == 53 or Globals.day == 59 or Globals.day == 61 or Globals.day == 67 or Globals.day == 71 or Globals.day == 73 or Globals.day == 79 or Globals.day == 83 or Globals.day == 89 or Globals.day == 97 or Globals.day == 101: # rain check
 		for b in range(6):
 			if l1p[b] != -1:
 				if randi_range(1, 4) < 3: #75% chance to increase growth if raining
@@ -180,9 +184,13 @@ func trans_outro():
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("cheats"):
+		if Globals.firsttime == true:
+			Globals.barvisits = 2
+		elif Globals.firsttime == false:
+			Globals.barvisits = 3 # to account for forced first time cutscene
 		for i in range(Globals.seeds.size()): #gets size and repeats untill all filled
 			Globals.seeds[i] += 3             # basically python!!
-		print("lvl 1 plants")
+		print("lvl 1 plants") # only this layer is used for testing
 		print(l1p)
 		print("lvl 1 growth")
 		print(l1g)
