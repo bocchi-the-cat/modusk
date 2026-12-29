@@ -1,5 +1,4 @@
 TODO:
 Intro
-kat sprite
 friendship
 red bar minigame

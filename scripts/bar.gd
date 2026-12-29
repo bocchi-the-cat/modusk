@@ -8,6 +8,8 @@ func _ready() -> void:
 	Globals.barvisits += 1 
 	$canvas/kat_dialogue_box.hide()
 	$canvas/aether_dialogue_box.hide()
+	$canvas/kat.show()
+	$canvas/kat_intro.hide()
 	$canvas/alcohols.show()
 	$canvas/tabletop.show()
 	$canvas/alcohols_intro.hide()
@@ -17,6 +19,7 @@ func _ready() -> void:
 	$canvas/right_arrow.show()
 	$canvas/down_arrow.hide()
 	$canvas/tutorial_border.hide()
+	kat("neutral")
 	if Globals.firsttime == true: # intro dialogue
 		$canvas/alcohols.hide() 
 		$canvas/tabletop.hide() #shows intro instead
@@ -24,28 +27,39 @@ func _ready() -> void:
 		$canvas/tabletop_intro.show()
 		$canvas/left_arrow.hide()
 		$canvas/right_arrow.hide()
-		
 		$canvas/kat_dialogue_box.show()
+		$canvas/kat.hide()
+		$canvas/kat_intro.show()
+		kat("suprised")
 		await kat("Hmmm... You look too familiar to just be lost in this small town.")
 		await kat("I mean we don't get too many tourists, mostly just people travelling to further away")
+		kat("laugh")
 		await kat("But you still look familiar")
+		kat("neutral")
 		await kat("ANYWAYSSS not to scare you or anything but whats your name and have we met before?")
+		kat("laugh")
 		await aether("I... don't think so..? And my name's aether")
+		kat("suprised")
 		await kat("Well what would you like? A parfait? or would you be more interested in the... special stuff...")
 		await aether("What's the special stuff?")
+		kat("laugh")
 		await kat("Oh nothing, just seeds since the closest seeds shop is far away.")
-		await kat("They aren't free, youre gonna have to WIN THEM")
+		await kat("They aren't free, youre gonna have to win them.")
 		await aether("How? I mean-")
+		kat("angry")
 		await kat("Shhhh. Listen, youre gonna have to beat the locals since seeds are only needed at the start of the season")
 		await kat("Unused seeds are used as a currency here")
+		kat("laugh")
 		await kat("SO PICK A SIDE AND GO FOR ITTTTT")
 		$canvas/alcohols.show() #this should be under *_intro
 		$canvas/tabletop.show()
 		$canvas/aether_dialogue_box.hide()
 		$canvas/kat_dialogue_box.hide()
+		$canvas/kat.show()
 		for i in range(101): # dunno how to fix it being too soon without timing it using wait
 			$canvas/alcohols_intro.modulate.a = 1.0 - (i / 100.0)
 			$canvas/tabletop_intro.modulate.a = 1.0 - (i / 100.0)
+			$canvas/kat_intro.modulate.a = 1.0 - (i / 100.0)
 			await get_tree().create_timer(0.01).timeout
 		$canvas/alcohols_intro.hide() 
 		$canvas/tabletop_intro.hide() #shows intro instead
@@ -58,9 +72,12 @@ func _ready() -> void:
 		$canvas/left_arrow.hide()
 		$canvas/right_arrow.hide()
 		await kat("You have been commimg quite freqently.")
+		kat("suprised")
 		await kat("Yet you still look familiar. Like I've seen you somewhere.")
 		await aether("You're being really mistaken, I'm not getting any Dejavu.")
+		kat("shy")
 		await kat("Well we can still be friends anyways can we not?")
+		kat("laugh")
 		await aether("Yeah sure.")
 		
 		$canvas/aether_dialogue_box.hide()
@@ -92,6 +109,7 @@ func _input(event):
 			return
 	if event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
 		if Globals.barvisits > 4 and Globals.firsttime == false:
+			await Globals.trans_intro()
 			get_tree().call_deferred("change_scene_to_file", "res://scenes/bar_kat_friendship.tscn")
 
 
@@ -106,3 +124,7 @@ func kat(x):
 	$canvas/kat_dialogue_box.show()
 	Globals.textbox = x
 	await Globals.wait_for_continue()
+	
+func katsprite(x):
+	$canvas/kat.texture = load("res://assets/characters/kat/Kat_%s.png" % x.capitalize())
+	$canvas/kat_intro.texture = load("res://assets/characters/kat/Kat_%s.png" % x.capitalize())

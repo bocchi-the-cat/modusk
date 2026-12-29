@@ -20,27 +20,29 @@ var selectedseed: int = 0
 ## bar
 var beeninbartoday: bool = false
 var barvisits: int = 0
-
 var firsttime: bool = true
-var firsttimered: bool = true # red RIGHT side
+
 var firsttimeblue: bool = true # blue LEFT side
 var bluetutorial: bool = false 
-var bluediff: int = 0 
-var bluespeed: int = 0
+var bluediff: int = 0 # 1 easy - 2 normal - 3 hard
+var bluespeed: int = 0 
 var bluespeedselected: bool = false
-#0 none
-#1 easy
-#2 normal
-#3 hard
 
+var firsttimered: bool = true # red RIGHT side
+
+## friendship
+var katfriendshiplvl: int = 1 #1-5 = 5 events of friendship
+
+
+
+
+var seeds = [3, 0, 0, 0, 0] #player starts with 3 carrot seeds
 # -1 empty
 # 0 carrot
 # 1 corn
 # 2 tomato
 # 3 karfiol
 # 4 wheat
-
-var seeds = [3, 0, 0, 0, 0] #player starts with 3 carrot seeds
 
 # 6 rows   0  1  2  3  4  5
 var l1p = [-1, -1, -1, -1, -1, -1] # Level 1 Plants
@@ -87,6 +89,7 @@ func advance_day() -> void: # turbo shit code
 			if l3p[f] != -1:
 				if randi_range(1, 4) < 3: #75% chance to increase growth if raining
 					l3g[f] += 1
+
 
 
 

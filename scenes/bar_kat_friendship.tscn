@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://d22j3jwsjefur"]
+
+[ext_resource type="Texture2D" uid="uid://berehgg1x4a5c" path="res://assets/bar/alcohols_intro.png" id="1_jkyme"]
+[ext_resource type="Script" uid="uid://cu3vo86h7mpm8" path="res://scripts/bar_kat_friendship.gd" id="1_wbk12"]
+[ext_resource type="Texture2D" uid="uid://c3y341i3wpapc" path="res://assets/bar/tabletop_intro.png" id="2_dkql6"]
+[ext_resource type="PackedScene" uid="uid://8tb4awt08tu8" path="res://scenes/aether_dialogue_box.tscn" id="2_xm57i"]
+[ext_resource type="PackedScene" uid="uid://dclm8gx65h1xq" path="res://scenes/kat_dialogue_box.tscn" id="3_101al"]
+[ext_resource type="Texture2D" uid="uid://cen2f5y4mb8bg" path="res://assets/characters/kat/Kat_Cry.png" id="3_ag7of"]
+[ext_resource type="Texture2D" uid="uid://csxosy2e8xo5k" path="res://assets/friendship/heart16x16.png" id="7_101al"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xm57i"]
+load_path = "res://.godot/imported/heart16x16.png-4cf1d2d1369cd36998e023f8ec4f6b4a.ctex"
+
+[node name="bar_kat_friendship" type="Node2D" unique_id=443873362]
+script = ExtResource("1_wbk12")
+
+[node name="bar" type="CanvasLayer" parent="." unique_id=1213766177]
+
+[node name="alcohols_intro" type="TextureRect" parent="bar" unique_id=1150139364]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_jkyme")
+
+[node name="kat" type="TextureRect" parent="bar" unique_id=2104513022]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.5
+offset_top = -328.8785
+offset_right = 195.5
+offset_bottom = 328.8785
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ag7of")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="tabletop_intro" type="TextureRect" parent="bar" unique_id=174536731]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dkql6")
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=451852627]
+
+[node name="aether_dialogue_box" parent="ui" unique_id=73667152 instance=ExtResource("2_xm57i")]
+
+[node name="kat_dialogue_box" parent="ui" unique_id=889035016 instance=ExtResource("3_101al")]
+
+[node name="heart1" type="TextureRect" parent="ui" unique_id=250389737]
+offset_right = 44.0
+offset_bottom = 45.0
+texture = ExtResource("7_101al")
+
+[node name="heart2" type="TextureRect" parent="ui" unique_id=989593045]
+offset_right = 44.0
+offset_bottom = 45.0
+texture = SubResource("CompressedTexture2D_xm57i")
+
+[node name="heart3" type="TextureRect" parent="ui" unique_id=1386337092]
+offset_right = 44.0
+offset_bottom = 45.0
+texture = SubResource("CompressedTexture2D_xm57i")
+
+[node name="heart4" type="TextureRect" parent="ui" unique_id=256116755]
+offset_right = 44.0
+offset_bottom = 45.0
+texture = SubResource("CompressedTexture2D_xm57i")
+
+[node name="heart5" type="TextureRect" parent="ui" unique_id=1864155803]
+offset_right = 44.0
+offset_bottom = 45.0
+texture = SubResource("CompressedTexture2D_xm57i")
