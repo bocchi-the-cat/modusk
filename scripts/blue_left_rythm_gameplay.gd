@@ -116,6 +116,8 @@ func reset_game():
 func finish_game():
 	state = "done"
 	var earned = int(results[0] * Globals.bluediff / 10.0) # 1 seed per 10 score x difficulty
+	if Globals.katfriendshiplvl >= 5: # kats friendship
+		earned *= 1.2
 	var got = [0, 0, 0, 0, 0]
 	for i in range(earned):
 		var seed_type = randi_range(0, 4)

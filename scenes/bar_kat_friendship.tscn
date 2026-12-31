@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dclm8gx65h1xq" path="res://scenes/kat_dialogue_box.tscn" id="3_101al"]
 [ext_resource type="Texture2D" uid="uid://cen2f5y4mb8bg" path="res://assets/characters/kat/Kat_Cry.png" id="3_ag7of"]
 [ext_resource type="Texture2D" uid="uid://csxosy2e8xo5k" path="res://assets/friendship/heart16x16.png" id="7_101al"]
+[ext_resource type="FontFile" uid="uid://besiu2rhyfab7" path="res://assets/fonts/VCR_OSD_MONO.ttf" id="8_7vsqo"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xm57i"]
 load_path = "res://.godot/imported/heart16x16.png-4cf1d2d1369cd36998e023f8ec4f6b4a.ctex"
@@ -84,3 +85,54 @@ offset_left = 176.0
 offset_right = 220.0
 offset_bottom = 45.0
 texture = SubResource("CompressedTexture2D_xm57i")
+
+[node name="sucess" type="CanvasLayer" parent="." unique_id=213631811]
+
+[node name="border" type="ColorRect" parent="sucess" unique_id=1933345130]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -494.0
+offset_top = -166.0
+offset_right = 494.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7095763, 0.45445907, 0.5371322, 1)
+
+[node name="fill" type="ColorRect" parent="sucess" unique_id=478501126]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -488.0
+offset_top = -160.0
+offset_right = 488.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11119679, 0.11119687, 0.11119679, 1)
+
+[node name="heart_unlock" type="Label" parent="sucess" unique_id=205579167]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -157.0
+offset_right = 280.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_7vsqo")
+theme_override_font_sizes/font_size = 45
+text = "You have gained a heart!
+at full friendship (5 hearts)
+you unlock different benefit
+for each character!
+
+for Kat: 1.2x Seeds"

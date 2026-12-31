@@ -14,6 +14,7 @@ func _ready() -> void:
 	$bar/kat.show()
 	$bar/alcohols_intro.show()
 	$bar/tabletop_intro.show()
+	$sucess.hide()
 	if Globals.katfriendshiplvl == 0:
 		katsprite("neutral")
 		await kat("Oh, you wanna talk or order?")
@@ -118,6 +119,10 @@ func _ready() -> void:
 		$ui/kat_dialogue_box.hide()
 	Globals. katfriendshiplvl +=1
 	updatehearts() ## TODO: currently serves no function. :(
+	$sucess.show()
+	await Globals.wait_for_continue()
+	await Globals.trans_intro()
+	get_tree().call_deferred("change_scene_to_file", "res://scenes/oakhaven_org.tscn")
 		
 		
 func _process(_delta: float) -> void: 
