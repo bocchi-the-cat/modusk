@@ -20,6 +20,13 @@ func _ready() -> void:
 		Globals.textbox = "Well it's been a long time but its raining i should go inside."
 		await Globals.wait_for_continue()
 		$CanvasLayer/aether_dialogue_box.hide()
+	if Globals.tutorial == true and Globals.day == 1:
+		$CanvasLayer/aether_dialogue_box.show()
+		Globals.textbox = "The boxes near the orphanage are used to make compost."
+		await Globals.wait_for_continue()
+		Globals.textbox = "Thats were ill be able to put plants and get money from them."
+		await Globals.wait_for_continue()
+		$CanvasLayer/aether_dialogue_box.hide()
 
 func _process(_delta: float) -> void:
 	if Globals.tutorial == true and Globals.day == 1 and Globals.seeds[0] == 0:

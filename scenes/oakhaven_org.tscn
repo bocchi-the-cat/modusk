@@ -1297,6 +1297,7 @@ tile_set = SubResource("TileSet_204wl")
 position = Vector2(207.71423, 62.71427)
 scale = Vector2(0.99999964, 0.99999964)
 shape = SubResource("RectangleShape2D_204wl")
+debug_color = Color(0.9808884, 0.13512403, 0, 0.41960785)
 
 [node name="rain_scene" parent="." unique_id=1038252582 instance=ExtResource("4_snlfn")]
 
